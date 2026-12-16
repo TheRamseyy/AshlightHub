@@ -36,11 +36,6 @@ body[data-sec=legal]{--accent:var(--c-legal)}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{
   margin:0;color:var(--mist);font:16px/1.55 var(--body);min-height:100vh;
-  background:
-    radial-gradient(900px 600px at 85% -10%,rgba(92,225,230,.10),transparent 60%),
-    radial-gradient(700px 500px at -10% 30%,rgba(185,164,255,.08),transparent 60%),
-    linear-gradient(180deg,var(--night),var(--deep) 900px) fixed;
-  background-color:var(--deep);
   -webkit-font-smoothing:antialiased;
 }
 a{color:var(--azoth);text-decoration-color:rgba(92,225,230,.35);text-underline-offset:3px}
@@ -55,7 +50,9 @@ a:hover{text-decoration-color:var(--azoth)}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
 
-/* Live WebGL sky (js/core/sky.js). Without it, the gradient on body above stays. */
-.sky{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
-html.has-sky{background:#0B1020}
-html.has-sky body{background:transparent}
+/* Background: one still picture (painted by tools/background), tinted with the colour of the section you are on.
+   Fixed layers, not background-attachment:fixed, so scrolling never repaints them. */
+html{background:#08111C}
+body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none}
+body::before{z-index:-2;background:linear-gradient(rgba(7,13,24,.45),rgba(7,13,24,.4)),url("../img/background.webp") 72% 50%/cover no-repeat}
+body::after{z-index:-1;background-color:var(--accent);opacity:.2;transition:background-color .7s ease;-webkit-mask-image:linear-gradient(180deg,transparent 12%,#000 62%,transparent);mask-image:linear-gradient(180deg,transparent 12%,#000 62%,transparent)}

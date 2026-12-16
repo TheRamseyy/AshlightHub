@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!-- Paints img/background.webp: an original moonlit fantasy scene (see render.py). Not part of the website. -->
+<meta charset="utf-8"><body style="margin:0;background:#000">
+<script>
+(function(){
+var W=1920,H=1080;
+var FS=`precision highp float;uniform vec2 R;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+mat2 M=mat2(.8,.6,-.6,.8);
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<7;i++){v+=a*n(p);p=M*p*2.03+7.1;a*=.5;}return v;}
+float rid(vec2 p){float v=0.,a=.5,w=1.;for(int i=0;i<7;i++){float r=1.-abs(n(p)*2.-1.);r*=r;v+=a*r*w;w=clamp(r*1.6,0.,1.);p=M*p*2.07+3.7;a*=.5;}return v;}
+const vec2 MP=vec2(1.27,.735);
+vec3 sky(vec2 p){
+  vec3 c=mix(vec3(.10,.27,.34),vec3(.022,.05,.115),smoothstep(.22,.8,p.y));
+  c+=vec3(.20,.33,.34)*exp(-abs(p.y-.30)*9.)*.55;
+  c+=vec3(.36,.25,.12)*exp(-abs(p.y-.27)*14.)*exp(-abs(p.x-1.25)*1.8)*.55;
+  float d=length(p-MP);
+  vec2 sg=p*210.;vec2 id=floor(sg);float s=h(id);vec2 o=fract(sg)-.5-(vec2(h(id+3.),h(id+9.))-.5)*.6;
+  c+=vec3(.75,.88,1.)*step(.985,s)*smoothstep(.22,.0,length(o))*(.25+.75*h(id+5.))*smoothstep(.4,.75,p.y);
+  // a faint river of light across the sky
+  float bd=p.y-.62-(p.x-.5)*.22;c+=vec3(.06,.20,.24)*exp(-bd*bd*26.)*pow(fbm(p*3.2+2.),2.)*2.;
+  // moon
+  float r=.142;float disk=smoothstep(r,r-.0022,d);vec2 m=(p-MP)/r;
+  float cr=fbm(m*1.7+4.)*.65+fbm(m*5.)*.35;
+  vec3 mo=mix(vec3(.50,.60,.66),vec3(.95,.95,.88),smoothstep(.34,.66,cr))*(1.-.30*dot(m,m));
+  c=mix(c,mo*.82,disk);
+  c+=vec3(.34,.50,.56)*(exp(-max(d-r,0.)*5.)*.34+exp(-max(d-r,0.)*24.)*.30)*(1.-disk);
+  // clouds lit by the moon: brighter where they thin out towards it
+  vec2 q=vec2(p.x*1.25,p.y*3.3);vec2 w=vec2(fbm(q+1.3),fbm(q+8.2));
+  float f=fbm(q*1.15+w*1.5),f2=fbm((q+normalize(vec2(MP.x-p.x,(MP.y-p.y)*2.)+1e-4)*.10)*1.15+w*1.5);
+  float cl=smoothstep(.46,.78,f)*smoothstep(.30,.48,p.y);
+  vec3 cc=mix(vec3(.045,.085,.14),vec3(.50,.64,.68),clamp((f-f2)*5.+.12,0.,1.)*exp(-d*1.7)+.05);
+  return mix(c,cc,cl*.80);
+}
+// one mountain range: skyline height, then lit rock and snow below it
+void range(vec2 p,inout vec3 c,float base,float amp,float fq,float sd,vec3 lo,vec3 hi,float haze,float snow){
+  float sk=base+amp*rid(vec2(p.x*fq+sd,sd*1.7));
+  float a=smoothstep(sk+.0012,sk-.0012,p.y);if(a<=0.)return;
+  vec2 q=vec2(p.x*fq*2.3+sd,p.y*fq*3.6);float e=.018;
+  float r0=rid(q),r1=rid(q+vec2(e,0.)),r2=rid(q+vec2(0.,e));
+  float lit=clamp(.42+dot(vec2(r0-r1,r0-r2)/e,vec2(.16,.12)*sign(MP.x-p.x+.001)),0.,1.);
+  float dep=clamp((sk-p.y)/amp,0.,1.);
+  vec3 k=mix(lo,hi,lit*(1.-dep*.6));
+  k=mix(k,hi*1.9,snow*smoothstep(.52,.85,lit)*smoothstep(.55,.0,dep));
+  k+=hi*.55*smoothstep(.006,.0,sk-p.y);
+  vec3 fog=vec3(.12,.27,.32);k=mix(k,fog,clamp(haze+dep*dep*.75,0.,.95));
+  c=mix(c,k,a);
+}
+vec3 land(vec2 p){
+  vec3 c=sky(p);
+  range(p,c,.30,.36,1.15,2.3,vec3(.05,.12,.17),vec3(.27,.43,.49),.42,.8);
+  range(p,c,.25,.31,1.75,9.1,vec3(.028,.075,.11),vec3(.19,.33,.38),.24,.6);
+  float f=fbm(vec2(p.x*2.2,p.y*7.));c=mix(c,vec3(.17,.35,.39),smoothstep(.43,.23,p.y)*smoothstep(.30,.75,f)*.62);
+  range(p,c,.205,.19,2.9,17.4,vec3(.012,.04,.06),vec3(.09,.19,.23),.10,.2);
+  return c;
+}
+void main(){
+  vec2 uv=gl_FragCoord.xy/R;vec2 p=vec2(uv.x*R.x/R.y,uv.y);float wl=.215;vec3 c;
+  if(p.y>wl)c=land(p);
+  else{
+    float dy=wl-p.y;float rp=(fbm(vec2(p.x*9.,p.y*95.))-.5)*(.012+dy*.22);
+    c=land(vec2(p.x+rp,wl+dy*1.55+abs(rp)*.7))*mix(vec3(.62,.74,.78),vec3(.30,.40,.46),smoothstep(0.,.2,dy));
+    float g=exp(-pow((p.x-MP.x)*(5.5-dy*9.),2.));c+=vec3(.42,.52,.50)*g*smoothstep(.56,.74,fbm(vec2(p.x*13.,p.y*150.)))*.75;
+  }
+  c=mix(c,vec3(.20,.38,.41),exp(-abs(p.y-wl)*42.)*(.25+.55*fbm(vec2(p.x*3.5,p.y*22.))));
+  gl_FragColor=vec4(c,1.);
+}`;
+var g=document.createElement('canvas');g.width=W;g.height=H;var gl=g.getContext('webgl',{preserveDrawingBuffer:true});
+function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))document.title='ERR '+gl.getShaderInfoLog(o);return o}
+var P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(P);gl.useProgram(P);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(P,0,'p');gl.vertexAttribPointer(gl.getAttribLocation(P,'p'),2,gl.FLOAT,false,0,0);
+gl.uniform2f(gl.getUniformLocation(P,'R'),W,H);gl.drawArrays(gl.TRIANGLES,0,3);gl.finish();
+
+var c=document.createElement('canvas');c.width=W;c.height=H;document.body.appendChild(c);var x=c.getContext('2d');x.drawImage(g,0,0);
+var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+function poly(a){x.beginPath();a.forEach(function(p,i){i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.closePath();x.fill()}
+function glow(X,Y,r,col,a){var G=x.createRadialGradient(X,Y,0,X,Y,r);G.addColorStop(0,'rgba('+col+','+a+')');G.addColorStop(.35,'rgba('+col+','+a*.32+')');G.addColorStop(1,'rgba('+col+',0)');x.fillStyle=G;x.fillRect(X-r,Y-r,2*r,2*r)}
+
+// the crag with the ruined spire, standing in front of the moon
+var CX=1372,top=640;
+function crag(){
+  var L=[],Rr=[],y;for(y=top;y<=980;y+=9){var t=(y-top)/340,w=58+t*t*210+t*95;L.push([CX-w*(.96+rnd()*.10)-rnd()*7,y]);Rr.push([CX+w*(.88+rnd()*.12)+rnd()*7,y])}
+  var G=x.createLinearGradient(0,top,0,980);G.addColorStop(0,'#0b1c26');G.addColorStop(.6,'#081620');G.addColorStop(1,'#0d222b');x.fillStyle=G;poly(L.concat(Rr.reverse()));
+  for(var i=0;i<190;i++){var yy=top+10+rnd()*300,tt=(yy-top)/340,ww=58+tt*tt*210+tt*95,xx=CX+(rnd()*2-1)*ww*.82,l=10+rnd()*36;x.strokeStyle=rnd()<.5?'rgba(90,140,150,'+(.04+rnd()*.11)+')':'rgba(0,6,10,.4)';x.lineWidth=1+rnd()*2;x.beginPath();x.moveTo(xx,yy);x.lineTo(xx+(rnd()-.5)*11,yy+l);x.stroke()}
+}
+function tower(X,base,w,h2,broken,roof){
+  var G=x.createLinearGradient(X-w/2,0,X+w/2,0);G.addColorStop(0,'#16303b');G.addColorStop(.35,'#0a1a24');G.addColorStop(1,'#1b3944');x.fillStyle=G;
+  var t=base-h2;
+  if(broken){var pts=[[X-w*.56,base],[X-w/2,t+14]];for(var i=0;i<=6;i++)pts.push([X-w/2+w*i/6,t+(i%2?16:0)+rnd()*26]);pts.push([X+w/2,t+22],[X+w*.56,base]);poly(pts)}
+  else{poly([[X-w*.56,base],[X-w*.46,t],[X+w*.46,t],[X+w*.56,base]]);x.fillRect(X-w*.62,t-7,w*1.24,11);
+    for(var k=0;k<5;k++)x.fillRect(X-w*.62+k*w*.275,t-17,w*.15,11);
+    if(roof){x.fillStyle='#08151e';poly([[X-w*.56,t-7],[X,t-roof],[X+w*.56,t-7]]);x.fillRect(X-1,t-roof-24,2,26)}}
+  for(var r=0;r<h2/11;r++){x.fillStyle='rgba(120,170,180,'+(.02+rnd()*.05)+')';x.fillRect(X-w*.45+rnd()*w*.5,base-r*11-6,w*.1+rnd()*w*.25,1.4)}
+}
+function win(X,Y,w,h2,col){x.save();x.shadowColor=col;x.shadowBlur=20;x.fillStyle=col;x.beginPath();x.moveTo(X-w/2,Y+h2);x.lineTo(X-w/2,Y);x.arc(X,Y,w/2,Math.PI,0);x.lineTo(X+w/2,Y+h2);x.fill();x.restore()}
+glow(CX,400,330,'80,220,232',.20);
+crag();
+tower(CX-62,top+34,40,120,true);tower(CX+70,top+40,46,176,false,78);tower(CX+118,top+86,32,92,true);
+x.fillStyle='#0a1922';poly([[CX-96,top+46],[CX-96,top-12],[CX-84,top-12],[CX-84,top-3],[CX-72,top-3],[CX-72,top-12],[CX+112,top+4],[CX+128,top+70]]);
+// the main spire: tall, split near the top, holding a shard of Azoth
+tower(CX,top+30,66,262,false,0);
+var ST=top-232;x.fillStyle='#0a1922';poly([[CX-33,ST],[CX-38,ST-64],[CX-24,ST-118],[CX-17,ST-58],[CX-13,ST]]);poly([[CX+33,ST],[CX+38,ST-72],[CX+23,ST-132],[CX+16,ST-62],[CX+13,ST]]);
+glow(CX,ST-52,150,'96,232,240',.62);glow(CX,ST-52,46,'210,255,255',.85);
+var A=x.createLinearGradient(CX-12,0,CX+12,0);A.addColorStop(0,'#5CE1E6');A.addColorStop(.45,'#F2FFFF');A.addColorStop(1,'#2AA7B4');x.fillStyle=A;poly([[CX,ST-98],[CX+11,ST-54],[CX,ST-14],[CX-11,ST-54]]);
+var B=x.createLinearGradient(0,0,0,ST-60);B.addColorStop(0,'rgba(110,235,242,0)');B.addColorStop(1,'rgba(130,240,246,.34)');x.fillStyle=B;poly([[CX-2,0],[CX+2,0],[CX+5,ST-70],[CX-5,ST-70]]);
+win(CX,top-150,11,20,'#ffc978');win(CX-9,top-84,9,16,'#ffb860');win(CX+70,top-96,9,16,'#ffc978');win(CX+14,top-30,9,15,'#8ff0f5');win(CX+66,top-40,8,13,'#ffb860');
+
+// mist around the foot of the crag
+for(var i=0;i<46;i++){var fx=CX-420+rnd()*840,fy=846+rnd()*85,fr=90+rnd()*170;x.save();x.translate(fx,fy);x.scale(1,.2);glow(0,0,fr,'120,175,182',.10);x.restore()}
+
+// foreground: pine-covered banks, denser and nearer at the sides
+function pine(X,Y,s,col){x.fillStyle=col;x.fillRect(X-s*.018,Y-s*.1,s*.036,s*.12);var N=13;for(var i=0;i<N;i++){var t=i/N,yy=Y-s*.07-s*.93*t,w=s*.19*(1-t)*(.82+rnd()*.36)+1.2,d=s*.115;x.beginPath();x.moveTo(X,yy-d*1.35);x.quadraticCurveTo(X+w*.4,yy-d*.2,X+w,yy+d*.28*(.6+rnd()));x.lineTo(X+w*.42,yy-d*.02);x.lineTo(X,yy+d*.22);x.lineTo(X-w*.42,yy-d*.02);x.lineTo(X-w,yy+d*.28*(.6+rnd()));x.quadraticCurveTo(X-w*.4,yy-d*.2,X,yy-d*1.35);x.fill()}}
+function bank(f,n,s0,s1,col,edge){x.fillStyle=col;var pts=[[0,H]];for(var X=0;X<=W;X+=12)pts.push([X,f(X)+rnd()*4]);pts.push([W,H]);poly(pts);for(var i=0;i<n;i++){var u=rnd(),X2=u*W,e=Math.abs(u-.52)*2;if(rnd()>edge+e*1.1)continue;pine(X2,f(X2)+10,(s0+rnd()*(s1-s0))*(.55+e*.75),col)}}
+bank(function(X){var e=(X/W-.5)*2;return 968-Math.pow(Math.abs(e),2.2)*96+Math.sin(X*.011)*9},150,74,165,'#06141c',.16);
+for(i=0;i<30;i++){x.save();x.translate(rnd()*W,985+rnd()*50);x.scale(1,.2);glow(0,0,110+rnd()*200,'84,140,150',.11);x.restore()}
+bank(function(X){var e=(X/W-.47)*2;return 1058-Math.pow(Math.abs(e),2.6)*150+Math.sin(X*.017+1)*10},92,170,390,'#020910',.0);
+
+// drifting motes of Azoth light
+for(i=0;i<70;i++){var mx=rnd()*W,my=430+rnd()*600,mr=3+rnd()*11;glow(mx,my,mr,'130,238,245',.12+rnd()*.5)}
+// calm the picture so text stays readable: darker towards the top and the edges
+var V=x.createRadialGradient(W*.62,H*.45,H*.25,W*.5,H*.5,W*.68);V.addColorStop(0,'rgba(4,9,18,0)');V.addColorStop(1,'rgba(4,9,18,.62)');x.fillStyle=V;x.fillRect(0,0,W,H);
+document.title=document.title.indexOf('ERR')===0?document.title:'OK';
+var o=document.createElement('pre');o.id='out';o.textContent=document.title+'|'+c.toDataURL('image/webp',+(location.hash.slice(1)||.82));document.body.appendChild(o);
+})();
+</script>

@@ -12,7 +12,7 @@ App.page("craft/levelling",{title:"Level a crafting skill",needsData:true,render
     var G=all[0];G.boosts=all[1].boosts;
     S.lvl=S.lvl||{};
     var st=S.lvl[skill]=S.lvl[skill]||{from:0,to:250,mode:"fast"};
-    function draw(){App.accent(App.SKILL_COL[skill],"#B9A4FF");root.innerHTML=html(skill,st,G)}
+    function draw(){App.accent(App.SKILL_COL[skill]);root.innerHTML=html(skill,st,G)}
     draw();
     root.addEventListener("change",function(e){
       var t=e.target,k=t.dataset&&t.dataset.f;if(!k)return;

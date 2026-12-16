@@ -13,7 +13,7 @@ h1::after{content:"";display:block;width:56px;height:3px;margin-top:10px;border-
 .card>h2{font:600 1.32rem/1.2 var(--display);font-stretch:85%;margin:0 0 14px;color:var(--mist);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .card>h2 .act{margin-left:auto;display:flex;gap:6px;font:400 .9rem var(--body)}
 /* Controls get a glass surface */
-.col1 .card,.card.glass{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 7%,rgba(38,48,79,.6)),rgba(24,31,56,.55));backdrop-filter:blur(6px);border:1px solid rgba(61,74,112,.6);border-radius:var(--r-l);padding:18px;margin-bottom:16px;box-shadow:inset 0 1px 0 rgba(230,234,245,.05)}
+.col1 .card,.card.glass{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 7%,rgba(27,36,61,.93)),rgba(17,24,43,.92));border:1px solid rgba(61,74,112,.6);border-radius:var(--r-l);padding:18px;margin-bottom:16px;box-shadow:inset 0 1px 0 rgba(230,234,245,.05)}
 .col1 .card>h2{font-size:1.08rem}
 
 input,select,textarea{background:var(--deep);color:var(--mist);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font:inherit;min-width:0;transition:border-color .2s,box-shadow .2s}
@@ -37,7 +37,7 @@ button.primary:hover{background:#8BEDF0}
 .item .n>a:hover{color:var(--azoth)}
 
 /* Search results */
-.sugg{margin-top:8px;border:1px solid var(--line2);border-radius:14px;overflow:hidden;max-height:60vh;overflow-y:auto;background:rgba(28,36,64,.97);backdrop-filter:blur(12px);box-shadow:0 18px 50px rgba(5,8,18,.6)}
+.sugg{margin-top:8px;border:1px solid var(--line2);border-radius:14px;overflow:hidden;max-height:60vh;overflow-y:auto;background:rgba(28,36,64,.97);box-shadow:0 18px 50px rgba(5,8,18,.6)}
 .sugg button{display:flex;justify-content:space-between;align-items:baseline;gap:10px;width:100%;text-align:left;border:0;border-top:1px solid rgba(46,57,88,.7);border-radius:0;background:transparent;padding:10px 14px}
 .sugg button:first-child{border-top:0}
 .sugg button:hover,.sugg button:focus-visible{background:var(--azoth-bg);box-shadow:inset 3px 0 0 var(--azoth)}
@@ -261,7 +261,7 @@ a.btn{display:inline-block;padding:10px 16px;border-radius:10px;background:var(-
 .bars i{display:block;height:6px;border-radius:3px;background:linear-gradient(90deg,color-mix(in srgb,var(--a) 50%,transparent),var(--a))}
 .bars b{font:600 .88rem var(--display);font-variant-numeric:tabular-nums;text-align:right}
 .est{margin-top:10px;font-size:.84rem;color:var(--mute)}.est b{color:var(--mist)}
-.cmpbar{position:sticky;bottom:12px;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;padding:10px 14px;border-radius:14px;background:rgba(20,26,46,.92);backdrop-filter:blur(10px);border:1px solid var(--azoth);box-shadow:0 10px 30px rgba(5,8,18,.6)}
+.cmpbar{position:sticky;bottom:12px;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;padding:10px 14px;border-radius:14px;background:rgba(20,26,46,.92);border:1px solid var(--azoth);box-shadow:0 10px 30px rgba(5,8,18,.6)}
 table.cmp{width:100%;border-collapse:collapse;font-size:.92rem}
 table.cmp th,table.cmp td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
 table.cmp th{color:var(--mute);font-weight:500;width:16em}
@@ -530,3 +530,11 @@ pre.prompt{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--deep);bo
 .rmdate{display:block;font-size:.78rem;margin-top:2px}
 .legal h3{margin:22px 0 6px;font-size:1.02rem}
 .hint{margin:14px 0 0}
+/* Long lists: the browser skips laying out and painting cards and rows that are off screen */
+.dcard{content-visibility:auto;contain-intrinsic-size:auto 300px}
+.gt-r{content-visibility:auto;contain-intrinsic-size:auto 62px}
+/* Text straight on the page gets a dark panel so it reads over the picture; the spread shadow adds the edge
+   without moving anything. Glass cards have their own background. */
+.card:not(.glass),.prose{background:rgba(9,15,28,.66);box-shadow:0 0 0 14px rgba(9,15,28,.66);border-radius:4px}
+.card .card:not(.glass),.col1 .card:not(.glass){box-shadow:none}
+.sub{color:#B4BCD4}

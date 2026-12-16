@@ -64,7 +64,7 @@ App.page("gather/gear",{title:"Gathering gear",needsData:true,render:function(ro
 }});
 
 function draw(root,skill,G){
-  App.accent(App.SKILL_COL[skill],"#5CE1E6");
+  App.accent(App.SKILL_COL[skill]);
   var S=G.skills[skill],tools=S.tools,wear=S.wear,fish=skill==="Fishing",low=skill.toLowerCase();
   // the plain crafted tool of each tier sets the speed scale players compare against
   var scale=[1,2,3,4,5].map(function(t){return easyPick(tools,t,function(x){return x.src==="Crafted"&&!x.pk.length})}).filter(Boolean);

@@ -4,10 +4,10 @@
 var esc=App.esc,DEFAULT="craft/calculator";
 // Pages register themselves: App.page("data/about", {title, needsData, render(el, param)})
 App.page=function(route,def){App.pages[route]=def};
-// Section colours (match --c-* in css/tokens.css) and a second colour for the sky
-var SEC={craft:["#5CE1E6","#B9A4FF"],gather:["#A6D97A","#5CE1E6"],gear:["#F2B45A","#FF8A5C"],data:["#F48FB1","#B9A4FF"],builds:["#FF7A7A","#F2B45A"],admin:["#C9A7FF","#5CE1E6"],legal:["#9AA7C7","#B9A4FF"]};
+// Sections; their colours are --c-* in css/tokens.css
+var SEC=["craft","gather","gear","data","builds","admin","legal"];
 // A page can give itself its own colour (a skill page, for example)
-App.accent=function(a,b){document.body.style.setProperty("--accent",a);App.sky.tint(a,b||a)};
+App.accent=function(a){document.body.style.setProperty("--accent",a)};
 
 function parse(){
   var h=decodeURIComponent(location.hash.replace(/^#\/?/,"")),parts=h.split("/");
@@ -30,8 +30,8 @@ function go(){
   if(!location.hash||location.hash==="#"||location.hash==="#/"){location.replace("#/"+(App.lastRoute()||DEFAULT));return}
   var p=parse(),page=App.pages[p.route],main=document.getElementById("main"),my=++seq;
   renderMenu(p.route);
-  var sec=p.route.split("/")[0];if(!SEC[sec])sec="craft";
-  document.body.dataset.sec=sec;document.body.style.removeProperty("--accent");App.sky.tint(SEC[sec][0],SEC[sec][1]);
+  var sec=p.route.split("/")[0];if(SEC.indexOf(sec)<0)sec="craft";
+  document.body.dataset.sec=sec;document.body.style.removeProperty("--accent");
   if(!page){document.title="Not found · Aeternum Crafting";main.innerHTML='<h1>Page not found</h1><p>Nothing at this link. If the link is new, the site may have just been updated: reload the page (Ctrl+F5, or pull down on a phone). Otherwise, <a href="#/'+DEFAULT+'">open the calculator</a>.</p>';return}
   App.lastRoute(location.hash.replace(/^#\//,""));
   document.title=(page.title||"")+" · Aeternum Crafting";
@@ -39,11 +39,10 @@ function go(){
   function swap(){
     try{page.render(el,p.param)}
     catch(e){el.innerHTML='<h1>This page hit a problem</h1><p class="err">'+esc(e.message)+'</p><p>Reload the page. If it keeps happening, the link and this message help find the cause.</p>';setTimeout(function(){throw e})}
-main.replaceChildren(el);window.scrollTo(0,0);var h=el.querySelector("h1");if(h&&App.routed){h.tabIndex=-1;h.focus({preventScroll:true})}}
+    main.replaceChildren(el);window.scrollTo({top:0,behavior:"instant"});var h=el.querySelector("h1");if(h&&App.routed){h.tabIndex=-1;h.focus({preventScroll:true})}}
   function show(){
     if(my!==seq)return;
-    // cross-fade between pages where the browser supports it; plain swap otherwise
-    if(App.routed&&document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.startViewTransition(swap);else swap();
+    swap();
     App.routed=true;
   }
   if(page.needsData&&!App.data){
