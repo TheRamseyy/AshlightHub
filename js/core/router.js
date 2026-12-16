@@ -5,7 +5,7 @@ var esc=App.esc,DEFAULT="craft/calculator";
 // Pages register themselves: App.page("data/about", {title, needsData, render(el, param)})
 App.page=function(route,def){App.pages[route]=def};
 // Sections; their colours are --c-* in css/tokens.css
-var SEC=["craft","gather","gear","data","builds","admin","legal"];
+var SEC=["craft","gather","gear","data","builds","admin","legal","azoth"];
 // A page can give itself its own colour (a skill page, for example)
 App.accent=function(a){document.body.style.setProperty("--accent",a)};
 
@@ -16,13 +16,16 @@ function parse(){
   return {route:h,param:""};
 }
 function renderMenu(cur){
+  function on(it){return it.route===cur||cur.indexOf(it.route+"/")===0}
   document.getElementById("side").innerHTML=App.menu.map(function(g){
-    var items=g.items.filter(function(it){return !it.admin||(App.auth&&App.auth.role())});// admin pages only for admins
+    var items=g.items.filter(function(it){return !it.admin||(App.auth&&App.auth.role())}),c=' style="--c:var(--c-'+(g.key||g.label).toLowerCase()+')"';// admin pages only for admins
     if(!items.length)return "";
-    return '<h3 style="--c:var(--c-'+g.label.toLowerCase()+')">'+esc(g.label)+'</h3>'+items.map(function(it){
+    // a group with one page is a plain link
+    if(g.items.length===1)return '<div class="mg one"'+c+'><a class="gh" href="#/'+items[0].route+'"'+(on(items[0])?' aria-current="page"':'')+'>'+esc(items[0].label)+'</a></div>';
+    return '<div class="mg'+(items.some(function(it){return !it.soon&&on(it)})?' here':'')+'"'+c+'><button type="button" class="gh" aria-expanded="false">'+esc(g.label)+'</button><div class="gi">'+items.map(function(it){
       if(it.soon)return '<span class="soon" aria-disabled="true">'+esc(it.label)+'<small>soon</small></span>';
-      return '<a href="#/'+it.route+'"'+(it.route===cur||cur.indexOf(it.route+"/")===0?' aria-current="page"':'')+'>'+esc(it.label)+'</a>';
-    }).join("");
+      return '<a href="#/'+it.route+'"'+(on(it)?' aria-current="page"':'')+'>'+esc(it.label)+'</a>';
+    }).join("")+'</div></div>';
   }).join("")+'<p class="side-foot">Data from game files, not verified on Azoth.</p>';
 }
 var seq=0;

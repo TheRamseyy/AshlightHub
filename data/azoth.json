@@ -1,0 +1,28 @@
+{
+  "updated": "16 December 2026",
+  "countdowns": [
+    {"title": "Playtest 3", "at": "2027-01-01T13:50:00Z", "done": "Playtest 3 should have started: check the Project Azoth Discord.", "note": "Project Azoth has only said it is coming back in January. The exact day and time are the ones listed on Noxie's Azoth Vault.", "unsure": "Project Azoth has not confirmed this date on its website."},
+    {"title": "Official New World servers close", "at": "2027-01-31", "done": "The official servers have closed.", "note": "Amazon's last day for the official game is 31 January 2027."}
+  ],
+  "launch": {"title": "Full launch: no date announced yet", "text": "Project Azoth has not given a full launch date. It wants to be running once the official servers close. Noxie's Azoth Vault lists 1 February 2027, the day after.", "unsure": "1 February 2027 is listed on Azoth Vault, not confirmed by Project Azoth."},
+  "progress": [
+    {"name": "Game messages understood", "pct": 98.7, "text": "Of 72 million messages in 3,344 recordings of real play, this share is already handled by the Azoth server. It is not the same as 98.7% of the game being finished."},
+    {"name": "Kinds of message solved", "pct": 54.3, "text": "345 of the 635 kinds found in recordings so far are solved. Another 427 exist in the game but have not been recorded yet; many are rare or just error replies."}
+  ],
+  "working": ["Main story and side quests", "Gathering and crafting", "Trading Post", "Expeditions", "Factions, companies and PvP", "Ranked arenas", "Daggers, rebuilt by the team"],
+  "milestones": [
+    {"when": "Late October 2026", "title": "Playtest 1", "text": "The first public test, with a limited number of players.", "src": "mop"},
+    {"when": "9 November 2026", "title": "250+ updates in two weeks", "text": "The team shares ten minutes of gameplay after more than 250 updates to the test server and 385 bug reports.", "src": "mop"},
+    {"when": "4 December 2026", "title": "Playtest 2 opens", "text": "Servers go up across Europe, the Americas and Asia. The Discord passes 25,000 members the next day.", "src": "gt"},
+    {"when": "10 December 2026", "title": "Playtest 2 ends", "text": "Five servers close after 12,714 characters and 71,032 hours played.", "src": "vault"},
+    {"when": "January 2027", "title": "Next: back with bigger servers", "text": "Project Azoth says it returns in January with servers built for 2,000 players.", "src": "vault", "next": 1}
+  ],
+  "playtest": {"title": "Playtest 2 in numbers", "stats": [["12,714", "characters created"], ["3,413", "reached level 60 or more"], ["71,032", "hours played"], ["1,592,156", "resources gathered"], ["418,328", "items crafted"], ["14,548", "fish caught"], ["384,068", "quests completed"], ["22,688", "dungeon bosses beaten"], ["4,380,673", "enemies defeated"]]},
+  "sources": {
+    "azoth": ["Project Azoth", "https://projectazoth.com/"],
+    "central": ["Azoth Central (progress)", "https://projectazoth.com/central/"],
+    "vault": ["Project Azoth announcements on Azoth Vault", "https://azothvault.com/#new-world-home"],
+    "mop": ["Massively OP, 9 Nov 2026", "https://massivelyop.com/2026/11/09/new-world-rogue-server-project-azoth-posts-10-minutes-of-test-server-gameplay/"],
+    "gt": ["Gamers Together, 5 Dec 2026", "https://gamerstogether.cz/en/new-world-project-azoth-guide/"]
+  }
+}

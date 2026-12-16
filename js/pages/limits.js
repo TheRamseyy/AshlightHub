@@ -2,7 +2,7 @@
 App.page("data/limits",{title:"Known limits",render:function(root){
   root.innerHTML='<div class="prose"><h1>Known limits</h1><p>Anything on the site that the game files or testing do not fully confirm is marked '+App.unsure("Example of the marker. Hover or tab to it to read why.")+'. Hover over it, or tab to it, to see why.</p><ul>'+
   '<li><b>No drop chances or amounts.</b> Loot tables list which items a node can drop, not how often or how many. The tool says "can drop" and never guesses amounts.</li>'+
-  '<li><b>No map locations.</b> The data tables have no coordinates. A map is a later experiment.</li>'+
+  '<li><b>The map shows possible spots.</b> It marks every place a node can spawn in the world files, not which ones are up now. Fishing spots, gypsum, some trees and a few animals are missing, very common nodes are shown as areas, and Project Azoth may place things differently.</li>'+
   '<li><b>One recipe per item.</b> Where several recipes make the same item, the standard (non-random) one is used.</li>'+
   '<li><b>Some names show as raw ids</b>, for example "FluxReagentsT5". About 300 categories have no display name in the game files.</li>'+
   '<li><b>Stations:</b> "Forge T2" means a tier 2 Forge or better. A few rare station names are best guesses.</li>'+

@@ -23,3 +23,11 @@ Loot tables say which items a node can drop, not chances or amounts. Nothing her
 | File | What | How it is built |
 |---|---|---|
 | `drops.json` | Every gathering tool, clothing piece and bag that can drop: item id to name, skills, slot, tier, gear score and routes. A route has its kind (Creatures, Chests and containers, Expeditions and raids, Events, Fishing), the creature level range `lv`, lowest enemy and player level, creature tags needed, the most common creatures with their levels, the number of creature kinds, the zones with most spawn points, and chest or loot names. No drop chances. | First `nwbt.exe pull slices` (creature spawn levels and zones), then `python tools/build_drops.py <datatables folder> <en-us.json> C:/nw/nw-buddy/.nwbt/pull/generated data/drops.json` (after `build_gear.py`). |
+
+## Map and Project Azoth
+
+| File | What | How it is built |
+|---|---|---|
+| `map/index.json`, `map/<nodeId>.json` | Where each gathering node can spawn (x east, y north, metres), zone names with level and centre, and which map picture tiles exist. Spots outside every zone are left out; very common nodes are snapped to a 32 m grid. | First `nwbt.exe pull slices`, then `python tools/build_map.py C:/nw/nw-buddy/.nwbt/pull/generated <datatables folder> data/map` |
+| `../img/map/*.webp` | The game's own world map picture: level 4 (2048 m tiles) and level 3 (1024 m, loaded when zoomed in). | `nwbt.exe unpack -o <folder> --x-dds webp "lyshineui/worldtiles/newworld_vitaeeterna/map_l4_*"` and the same for `map_l3_*`; copy the .webp files, delete the empty ones (under 3 KB), then run `build_map.py` again |
+| `azoth.json` | Launch dates, progress and milestones of Project Azoth, each with its source. | Written by hand. Change the facts and the `updated` date when there is news; give unconfirmed dates an `unsure` text. |

@@ -26,7 +26,7 @@ App.page("item",{title:"Item",needsData:true,render:function(root,id){
   }
   h+='</div><div>';
   var gl=App.nodesFor(id);
-  h+='<section class="card" aria-labelledby="h-where"><h2 id="h-where">Where to get it</h2>'+
+  h+='<section class="card" aria-labelledby="h-where"><h2 id="h-where">Where to get it'+(gl.length?' <a class="act" href="#/gather/map/'+encodeURIComponent(id)+'">Show on the map</a>':'')+'</h2>'+
     (r?'<p>Craft it'+(r.t?' with '+esc(r.t)+' '+(r.l||0):'')+(r.s&&r.s[0]?' at a '+esc(NWCalc.stationLabel(r.s[0])):'')+'.</p>':'')+
     (gl.length?'<h3 class="slot-h">Gathering nodes that can drop it</h3><div class="nodes">'+gl.map(function(x){return '<div>'+App.nodeLine(x.v)+'</div>'}).join("")+'</div>':'')+
     '<div id="isrc"><p class="loading">Looking up other sources…</p></div></section>';

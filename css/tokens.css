@@ -15,7 +15,7 @@
   --ember:#FF9F6B;  --ember-d:#86492C;  --ember-bg:rgba(255,159,107,.1);
 
   /* Section colours: what the menu, page glow and active controls use. Skills set their own on their pages. */
-  --c-craft:#5CE1E6;--c-gather:#A6D97A;--c-gear:#F2B45A;--c-data:#F48FB1;--c-builds:#FF7A7A;--c-admin:#C9A7FF;--c-legal:#9AA7C7;
+  --c-craft:#5CE1E6;--c-gather:#A6D97A;--c-gear:#F2B45A;--c-data:#F48FB1;--c-builds:#FF7A7A;--c-admin:#C9A7FF;--c-legal:#9AA7C7;--c-azoth:#FFD27A;
   --accent:var(--c-craft);
 
   --display:"Bahnschrift","DIN Alternate","Avenir Next Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif;
@@ -32,8 +32,9 @@ body[data-sec=data]{--accent:var(--c-data)}
 body[data-sec=builds]{--accent:var(--c-builds)}
 body[data-sec=admin]{--accent:var(--c-admin)}
 body[data-sec=legal]{--accent:var(--c-legal)}
+body[data-sec=azoth]{--accent:var(--c-azoth)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-behavior:smooth;scroll-padding-top:124px}
 body{
   margin:0;color:var(--mist);font:16px/1.55 var(--body);min-height:100vh;
   -webkit-font-smoothing:antialiased;

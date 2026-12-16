@@ -26,7 +26,7 @@ privacy:'<p>This site collects as little as it can. There are no adverts, no ana
   '<li><b>Supabase</b> stores accounts, saves and submissions (<a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabase privacy policy</a>).</li>'+
   '<li><b>Discord</b> handles sign-in and serves profile pictures.</li></ul>'+
   '<h3>Removing your data</h3><p>Sign out to remove the sign-in from your browser. To have your account, saves and submissions deleted, ask through <a href="#/data/feedback">Suggest or report</a> or message the site owner on Discord; deleting your account deletes your saves and submissions with it.</p>',
-disclaimer:'<ul><li>This is an unofficial fan site. It is not made, endorsed or supported by Amazon Games. New World and New World: Aeternum are trademarks of Amazon; game names and data belong to their owners.</li>'+
+disclaimer:'<ul><li>This is an unofficial fan site. It is not made, endorsed or supported by Amazon Games. New World and New World: Aeternum are trademarks of Amazon; game names, data and the map picture belong to their owners.</li>'+
   '<li>Game data is read from the Season 10 game files and checked against community sites where possible. Project Azoth may change things, so numbers may not match what you see in game. Anything not fully confirmed is marked “not 100%”.</li>'+
   '<li>The game files contain no drop chances or amounts, so the site says what <i>can</i> drop, never how often.</li>'+
   '<li>Use the numbers as a guide, at your own risk. The site owner is not responsible for in-game losses, wasted materials or decisions made using this site.</li></ul>',
