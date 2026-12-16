@@ -15,7 +15,7 @@ App.page("data/roadmap",{title:"Roadmap and issues",render:function(root){
     function of(kind){return rows.filter(function(r){return r.kind===kind})}
     function item(r){return '<li class="rm"><b>'+esc(r.title)+'</b>'+(r.body?'<p class="muted">'+esc(r.body.length>220?r.body.slice(0,220)+'…':r.body)+'</p>':'')+(r.admin_note?'<p class="rmnote">'+esc(r.admin_note)+'</p>':'')+'<span class="muted rmdate">Updated '+esc(App.SUB.date(r.updated_at))+'</span></li>'}
     var ideas=of("idea"),probs=of("problem"),srcs=of("source");
-    var h='<h1>Roadmap and issues</h1><p class="sub">What is planned, what is being worked on and what has been fixed. Have an idea or found something wrong? <a href="#/data/feedback">Suggest or report it</a>.</p>';
+    var h='<h1>Roadmap and issues</h1><p class="sub">What is planned, what is being worked on and what has been fixed. Have an idea or found something wrong? <a href="#/data/feedback">Request a change</a>.</p>';
     h+='<section class="card"><h2>Roadmap</h2>'+(ideas.length?'<div class="board">'+COLS.map(function(c){
       var l=ideas.filter(function(r){return r.status===c[0]});
       return '<div class="col card glass st-'+c[0]+'"><h3>'+c[1]+' <small>'+l.length+'</small></h3>'+(l.length?'<ul>'+l.map(item).join("")+'</ul>':'<p class="muted">Nothing here yet.</p>')+'</div>';

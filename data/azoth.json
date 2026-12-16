@@ -1,5 +1,6 @@
 {
   "updated": "16 December 2026",
+  "servers": "Offline between playtests. Project Azoth says they return in January 2027.",
   "countdowns": [
     {"title": "Playtest 3", "at": "2027-01-01T13:50:00Z", "done": "Playtest 3 should have started: check the Project Azoth Discord.", "note": "Project Azoth has only said it is coming back in January. The exact day and time are the ones listed on Noxie's Azoth Vault.", "unsure": "Project Azoth has not confirmed this date on its website."},
     {"title": "Official New World servers close", "at": "2027-01-31", "done": "The official servers have closed.", "note": "Amazon's last day for the official game is 31 January 2027."}

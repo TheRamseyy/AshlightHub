@@ -1,27 +1,28 @@
-/* Design tokens. Theme: Azoth — luminous cyan magic over an Aeternum night sky.
-   Colour carries meaning everywhere: cyan = crafted, moss = gathered, lilac = chosen/bought, ember = needs attention. */
+/* Design tokens. Theme: dark teal-charcoal panels, parchment text, antique gold and Azoth blue over a moonlit scene.
+   Colour carries meaning everywhere: cyan = crafted, moss = gathered, sky blue = chosen/bought, ember = needs attention. */
 :root{
-  --night:#141A2E;      /* page */
-  --deep:#0F1426;       /* bottom of page gradient, wells */
-  --slate:#1C2440;      /* raised surfaces */
-  --slate2:#26304F;     /* inputs, hover */
-  --line:#2E3958;
-  --line2:#3D4A70;
-  --mist:#E6EAF5;       /* text */
-  --mute:#97A0BD;       /* secondary text (6.5:1 on night) */
-  --azoth:#5CE1E6;  --azoth-d:#1E5B66;  --azoth-bg:rgba(92,225,230,.09);
+  --night:#101B1E;      /* page */
+  --deep:#0A1315;       /* bottom of page gradient, wells */
+  --slate:#15252A;      /* raised surfaces */
+  --slate2:#1F353B;     /* inputs, hover */
+  --line:#25393E;
+  --line2:#38535A;
+  --mist:#EFEBDF;       /* text */
+  --mute:#A3B2B1;       /* secondary text (6.5:1 on night) */
+  --azoth:#63DCE0;  --azoth-d:#1E5B66;  --azoth-bg:rgba(92,225,230,.09);
   --moss:#A6D97A;   --moss-d:#46663A;   --moss-bg:rgba(166,217,122,.09);
-  --lilac:#B9A4FF;  --lilac-d:#5A4C8F;  --lilac-bg:rgba(185,164,255,.1);
+  --sky:#8CC0EE;  --sky-d:#537379;  --sky-bg:rgba(181,212,238,.1);
   --ember:#FF9F6B;  --ember-d:#86492C;  --ember-bg:rgba(255,159,107,.1);
 
   /* Section colours: what the menu, page glow and active controls use. Skills set their own on their pages. */
-  --c-craft:#5CE1E6;--c-gather:#A6D97A;--c-gear:#F2B45A;--c-data:#F48FB1;--c-builds:#FF7A7A;--c-admin:#C9A7FF;--c-legal:#9AA7C7;--c-azoth:#FFD27A;
+  --c-craft:#63DCE0;--c-gather:#A6D97A;--c-gear:#E8B765;--c-data:#E9C7A0;--c-builds:#F0886A;--c-admin:#8CC0EE;--c-legal:#A9B8B7;--c-azoth:#FFD27A;
   --accent:var(--c-craft);
 
   --display:"Bahnschrift","DIN Alternate","Avenir Next Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif;
   --body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
 
-  --r-s:8px;--r:12px;--r-l:18px;
+  --title:"Palatino Linotype","Book Antiqua",Palatino,"URW Palladio L",Georgia,serif;
+  --r-s:5px;--r:7px;--r-l:8px;
   --ease:cubic-bezier(.2,.8,.2,1);
   --focus:0 0 0 2px var(--night),0 0 0 4px var(--azoth);
   interpolate-size:allow-keywords;   /* lets the tree animate open to its natural height */
@@ -32,7 +33,7 @@ body[data-sec=data]{--accent:var(--c-data)}
 body[data-sec=builds]{--accent:var(--c-builds)}
 body[data-sec=admin]{--accent:var(--c-admin)}
 body[data-sec=legal]{--accent:var(--c-legal)}
-body[data-sec=azoth]{--accent:var(--c-azoth)}
+body[data-sec=azoth],body[data-sec=home],body[data-sec=season],body[data-sec=status]{--accent:var(--c-azoth)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:124px}
 body{
@@ -53,7 +54,7 @@ a:hover{text-decoration-color:var(--azoth)}
 
 /* Background: one still picture (painted by tools/background), tinted with the colour of the section you are on.
    Fixed layers, not background-attachment:fixed, so scrolling never repaints them. */
-html{background:#08111C}
+html{background:#0C1416}
 body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none}
-body::before{z-index:-2;background:linear-gradient(rgba(7,13,24,.45),rgba(7,13,24,.4)),url("../img/background.webp") 72% 50%/cover no-repeat}
+body::before{z-index:-2;background:linear-gradient(rgba(10,17,19,.45),rgba(10,17,19,.4)),url("../img/background.webp") 72% 50%/cover no-repeat}
 body::after{z-index:-1;background-color:var(--accent);opacity:.2;transition:background-color .7s ease;-webkit-mask-image:linear-gradient(180deg,transparent 12%,#000 62%,transparent);mask-image:linear-gradient(180deg,transparent 12%,#000 62%,transparent)}

@@ -3,7 +3,7 @@
 // Discord sign-in, saves and submissions kept in Supabase. Update this page if any of that changes.
 (function(){
 "use strict";
-var UPDATED="5 December 2026";
+var UPDATED="16 December 2026";
 var TABS=[["terms","Terms of use"],["privacy","Privacy and cookies"],["disclaimer","Disclaimer"],["security","Security"]];
 var TEXT={
 terms:'<p>Aeternum Crafting is a free fan tool for players of New World: Aeternum on the Project Azoth server. By using it you agree to these terms.</p>'+
@@ -20,13 +20,13 @@ privacy:'<p>This site collects as little as it can. There are no adverts, no ana
   '<h3>Kept in your browser only</h3><p>Your craft list, prices, choices, gathering levels, levelling plans, attribute settings, saved recipes and the last page you visited are stored in your browser (local storage), on your device. They are not sent anywhere unless you sign in. Clearing this site’s data in your browser removes them.</p>'+
   '<h3>If you sign in with Discord</h3><p>Sign-in is handled by Supabase, the service that stores accounts for this site. It keeps:</p>'+
   '<ul><li>your Discord user ID, display name and profile picture link, given by Discord when you sign in;</li><li>your saved recipes, so they follow you to other devices;</li>'+
-  '<li>anything you send through <a href="#/data/feedback">Suggest or report</a>, with your display name. Only the people who run the site see who sent it.</li></ul>'+
+  '<li>anything you send through <a href="#/data/feedback">Request a change</a>, with your display name. Only the people who run the site see who sent it.</li></ul>'+
   '<p>Your sign-in is kept in your browser until you press <b>Sign out</b>. This data is only used to run this site; it is never sold or shared, apart from the services that run it.</p>'+
   '<h3>Services this site uses</h3><ul><li><b>GitHub Pages</b> hosts the site and, like any web host, sees visitors’ IP addresses (<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub privacy statement</a>).</li>'+
   '<li><b>Supabase</b> stores accounts, saves and submissions (<a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabase privacy policy</a>).</li>'+
-  '<li><b>Discord</b> handles sign-in and serves profile pictures.</li></ul>'+
-  '<h3>Removing your data</h3><p>Sign out to remove the sign-in from your browser. To have your account, saves and submissions deleted, ask through <a href="#/data/feedback">Suggest or report</a> or message the site owner on Discord; deleting your account deletes your saves and submissions with it.</p>',
-disclaimer:'<ul><li>This is an unofficial fan site. It is not made, endorsed or supported by Amazon Games. New World and New World: Aeternum are trademarks of Amazon; game names, data and the map picture belong to their owners.</li>'+
+  '<li><b>Discord</b> handles sign-in and serves profile pictures.</li><li>The <a href="#/status">Service status</a> page, only while you have it open, contacts GitHub, Supabase, Discord, projectazoth.com and azothvault.com to see if they are up.</li></ul>'+
+  '<h3>Removing your data</h3><p>Sign out to remove the sign-in from your browser. To have your account, saves and submissions deleted, ask through <a href="#/data/feedback">Request a change</a> or message the site owner on Discord; deleting your account deletes your saves and submissions with it.</p>',
+disclaimer:'<ul><li>This is an unofficial fan site, not made, endorsed or supported by Amazon Games. New World and New World: Aeternum are trademarks of Amazon.com, Inc. or its affiliates; game names, data and the map picture belong to their owners.</li>'+
   '<li>Game data is read from the Season 10 game files and checked against community sites where possible. Project Azoth may change things, so numbers may not match what you see in game. Anything not fully confirmed is marked “not 100%”.</li>'+
   '<li>The game files contain no drop chances or amounts, so the site says what <i>can</i> drop, never how often.</li>'+
   '<li>Use the numbers as a guide, at your own risk. The site owner is not responsible for in-game losses, wasted materials or decisions made using this site.</li></ul>',
@@ -36,7 +36,7 @@ security:'<p>How this site keeps you and your data safe:</p>'+
   '<li>Your saves and submissions are protected inside the database by row-level security: each person can only read and change their own saves, and only the site’s admins can see who sent a submission.</li>'+
   '<li>No passwords: sign-in is through Discord, and this site never sees your Discord password.</li>'+
   '<li>No secret keys in the site’s code; only public keys that are designed to be public.</li></ul>'+
-  '<h3>Found a security problem?</h3><p>Please report it privately through <a href="#/data/feedback">Suggest or report</a> (choose <b>Problem</b> and start the title with <b>Security</b>), or message the site owner on Discord. Only the site’s admins can read these. Please do not post details publicly until it is fixed.</p>'
+  '<h3>Found a security problem?</h3><p>Please report it privately through <a href="#/data/feedback">Request a change</a> (choose <b>Problem</b> and start the title with <b>Security</b>), or message the site owner on Discord. Only the site’s admins can read these. Please do not post details publicly until it is fixed.</p>'
 };
 
 App.page("legal",{title:"Legal",render:function(root,param){

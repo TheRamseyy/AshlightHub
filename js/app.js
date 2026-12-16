@@ -1,16 +1,17 @@
 // The menu (a bar under the header; a slide-out on phones) and start-up. To add a page: create js/pages/<name>.js, add a <script> line in index.html,
-// and set its menu entry below (remove "soon"). See docs/adding-a-page.md.
+// and set its menu entry below . See docs/adding-a-page.md.
 (function(){
 "use strict";
 App.menu=[
-  {label:"Craft",items:[{route:"craft/calculator",label:"Calculator"},{route:"craft/saved",label:"Saved recipes"},{route:"craft/levelling",label:"Level a crafting skill"},{label:"Craft list",soon:1},{label:"Prices",soon:1}]},
+  {label:"Home",key:"azoth",items:[{route:"home",label:"Home"}]},
+  {label:"Craft",items:[{route:"craft/calculator",label:"Calculator"},{route:"craft/saved",label:"Saved recipes"},{route:"craft/levelling",label:"Level a crafting skill"}]},
   {label:"Gather",items:[{route:"gather/gear",label:"Gathering gear by level"},{route:"gather/runs",label:"Run planner"},{route:"gather/drops",label:"Where gear drops"}]},
   {label:"Map",key:"gather",items:[{route:"gather/map",label:"Map"}]},
   {label:"Gear",items:[{route:"gear/tools",label:"Tools"},{route:"gear/attributes",label:"Attributes"},{route:"gear/perks",label:"Tool perks"}]},
-  {label:"Builds",items:[{route:"builds/noxie",label:"Noxie’s builds"}]},
-  {label:"Azoth",items:[{route:"azoth",label:"Project Azoth"}]},
-  {label:"Info",key:"data",items:[{route:"data/about",label:"About the data"},{route:"data/limits",label:"Known limits"},{route:"data/changelog",label:"Changelog"},{route:"data/roadmap",label:"Roadmap and issues"},{route:"data/feedback",label:"Suggest or report"},{route:"legal",label:"Legal and privacy"}]},
-  {label:"Admin",items:[{route:"admin",label:"Admin panel",admin:1}]}
+  {label:"Builds",items:[{route:"builds/noxie",label:"Builds"}]},
+  {label:"Project Azoth",key:"azoth",items:[{route:"azoth",label:"Launch and progress"},{route:"season",label:"Current season"},{href:App.DISCORD,label:"Project Azoth Discord \u2197"}]},
+  {label:"Info",key:"data",items:[{route:"status",label:"Service status"},{route:"data/roadmap",label:"Roadmap and issues"},{route:"data/feedback",label:"Request a change"},{route:"data/changelog",label:"Changelog"},{route:"data/about",label:"About the data"},{route:"data/limits",label:"Known limits"},{route:"legal",label:"Legal and privacy"}]},
+  {label:"Admin",items:[{route:"admin",label:"Admin",admin:1}]}
 ];
 
 // Header search: any craftable item or material, opens its item page

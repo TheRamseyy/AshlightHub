@@ -2,11 +2,13 @@
 
 Three parts:
 
-- **Suggest or report** (Data menu): anyone signed in with Discord can send an idea, a problem or a data source
+- **Request a change** (Info menu): anyone signed in with Discord can send an idea, a problem or a data source
   to check our numbers against. They see their own submissions and what happened to them.
-- **Admin panel** (shows in the menu only for admins): every submission, with status and notes, and the live
-  status of GitHub, Supabase and Discord. You (owner) can change status, mark items public and add notes;
+- **Admin** (shows in the menu only for admins): **Inbox** with every submission, its status and replies; **Make a
+  change**, which writes a prompt for Claude Code (also from a submission, with **Make this change**); and
+  **Waiting for review**, the open pull requests. You (owner) can change status, mark items public and reply;
   collaborators (Noxie, Giz) can read everything but not change it.
+- **Service status** is public, under Info.
 - **Code changes** go through GitHub pull requests that only you can approve (section 3).
 
 Who is an admin is checked inside Supabase, not just hidden on the page: someone not on the list gets nothing
@@ -140,11 +142,11 @@ the lines added and removed. Nothing goes live until you click **Approve** and *
 
 ## 4. How Noxie and Giz send a change (and how you review it)
 
-1. In the admin panel, **Request a change**: they describe what they want, and the page writes a prompt with
+1. In the admin panel, **Make a change**: they describe what they want, and the page writes a prompt with
    the project rules (own branch, changelog line ending `(by Name)`, `?v=` tag, test locally). **Copy** it.
 2. They paste it into Claude Code opened in their copy of the repo. It makes the change on its own branch and
    opens a pull request. GitHub fills in a checklist (`.github/pull_request_template.md`).
-3. You see it in the admin panel under **Pull requests**, with lines added and removed. Click it to see every
+3. You see it in the admin panel under **Waiting for review**, with lines added and removed. Click it to see every
    file, red for removed and green for added. Approve and **Merge** on GitHub to put it live; close it to refuse.
 4. Their changelog line shows their name as a badge on the Changelog page.
 

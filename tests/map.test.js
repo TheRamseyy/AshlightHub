@@ -18,3 +18,12 @@ test("Project Azoth facts: dates are real and every source exists", () => {
   for (const c of az.countdowns) assert.ok(!isNaN(new Date(c.at)), c.title);
   for (const m of az.milestones) assert.ok(az.sources[m.src], m.title);
 });
+
+test("places: the 12 expeditions, real towns and all three kinds of fishing hotspot are there", () => {
+  const P = require("../data/map/places.json"), cat = (id) => P.cats.find((c) => c.id === id);
+  assert.strictEqual(cat("exp").p.length, 12);
+  assert.ok(cat("exp").p.some((p) => p[2] === "The Amrine Excavation"));
+  for (const t of ["Everfall", "Windsward", "Brightwood"]) assert.ok(cat("town").p.some((p) => p[2] === t), t);
+  for (const f of ["fish1", "fish2", "fish3"]) assert.ok(cat(f).p.length > 20, f);
+  assert.strictEqual(P.b.length, 16); // zone borders
+});

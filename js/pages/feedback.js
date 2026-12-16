@@ -1,4 +1,4 @@
-// Data > Suggest or report: signed-in people send an idea, a problem or a data source to check our numbers
+// Data > Request a change: signed-in people send an idea, a problem or a data source to check our numbers
 // against. Stored in Supabase (table submissions, see docs/admin-setup.md); each person sees their own.
 (function(){
 "use strict";
@@ -14,7 +14,7 @@ App.SUB={
   date:function(t){return new Date(t).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}
 };
 
-App.page("data/feedback",{title:"Suggest or report",render:function(root){
+App.page("data/feedback",{title:"Request a change",render:function(root){
   var A=App.auth,mine=[],msg="";
   function load(){
     var u=A.user();if(!u){draw();return}
@@ -22,7 +22,7 @@ App.page("data/feedback",{title:"Suggest or report",render:function(root){
       .then(function(r){mine=r||[];draw()},function(e){msg='<p class="err">Could not load your submissions: '+esc(App.SUB.why(e))+'</p>';draw()});
   }
   function draw(){
-    var h='<h1>Suggest or report</h1><p class="sub">Spotted a wrong number, have an idea, or know a source we should check against? Send it here and it goes straight to the people who run this site.</p>';
+    var h='<h1>Request a change</h1><p class="sub">Spotted a wrong number, have an idea, or know a source we should check against? Send it here and it goes straight to the people who run this site.</p>';
     if(!A.on){root.innerHTML=h+'<p class="muted">Sending needs Discord sign-in, which is not set up on this site yet.</p>';return}
     if(!A.user()){root.innerHTML=h+'<div class="card glass"><p style="margin:0 0 10px">Sign in with Discord so we know who sent it and can tell you what happened to it.</p><button type="button" class="discord" id="signin">Sign in with Discord</button></div>';return}
     h+='<form class="card glass fb" id="fb"><fieldset class="pick"><legend>What is it?</legend><div class="chips" role="radiogroup">'+

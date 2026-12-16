@@ -63,7 +63,7 @@ App.Flow=function(box){
     var h='<ol class="steps-plan">';
     h+='<li class="pstage"><header><span class="pnum">1</span><b>Gather and buy</b><span class="muted">'+raws.length+' material'+(raws.length>1?'s':'')+'</span></header><div class="pgroups">'+
       order.map(function(g){var col=App.SKILL_COL[g]||"var(--mute)";return '<div class="pgroup2" style="--a:'+col+'"><h4>'+esc(g)+'</h4><div class="pchips">'+groups[g].sort(function(a,b){return nodes[b].qty-nodes[a].qty}).map(function(k){
-        var n=nodes[k];return '<a class="pchip big k-'+n.kind+'" data-k="'+esc(k)+'" href="#/item/'+encodeURIComponent(n.id)+'" style="--a:'+(n.kind==="buy"?"var(--lilac)":col)+'"><b>'+fmt(n.qty)+'×</b>'+esc(n.kind==="cat"?"any "+App.nm(n.id):App.nm(n.id))+(n.via?'<small class="via">for any '+esc(App.nm(n.via))+'</small>':'')+'</a>';
+        var n=nodes[k];return '<a class="pchip big k-'+n.kind+'" data-k="'+esc(k)+'" href="#/item/'+encodeURIComponent(n.id)+'" style="--a:'+(n.kind==="buy"?"var(--sky)":col)+'"><b>'+fmt(n.qty)+'×</b>'+esc(n.kind==="cat"?"any "+App.nm(n.id):App.nm(n.id))+(n.via?'<small class="via">for any '+esc(App.nm(n.via))+'</small>':'')+'</a>';
       }).join("")+'</div></div>'}).join("")+'</div></li>';
 
     for(var s=1;s<=last;s++){
