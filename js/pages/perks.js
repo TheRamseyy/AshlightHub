@@ -15,8 +15,11 @@ App.page("gear/perks",{title:"Tool perks",render:function(root){
       h+='<div class="wfilters"><input type="search" id="pq" placeholder="Search perks, e.g. yield or luck" value="'+esc(q)+'" aria-label="Search perks">'+
         '<div class="chips" role="radiogroup" aria-label="Skill"><label><input type="radio" name="on" value=""'+(on?'':' checked')+'><span>All</span></label>'+SKILLS.map(function(s){return '<label><input type="radio" name="on" value="'+s+'"'+(on===s?' checked':'')+'><span>'+s+'</span></label>'}).join("")+'</div>'+
         '<span class="muted">'+list.length+' of '+G.toolPerks.length+'</span></div>';
-      h+='<div class="plist">'+list.map(function(p){
-        return '<div class="pk"><b>'+esc(p[1])+'</b><p>'+esc(p[2])+'</p><div class="on">'+p[4].map(function(s){return '<span class="b plain" style="color:'+App.SKILL_COL[s]+'">'+esc(s)+'</span>'}).join("")+'</div></div>';
+      // "Lucky Day I, II, III" is one perk with three strengths, so it gets one card
+      var sets={},order=[];
+      list.forEach(function(p){var m=/^(.*) (I{1,3}|IV|V)$/.exec(p[1]),k=(m?m[1]:p[1])+"|"+p[4].join();if(!sets[k]){sets[k]={n:m?m[1]:p[1],s:p[4],l:[]};order.push(k)}sets[k].l.push([m?m[2]:"",p[2]])});
+      h+='<div class="plist">'+order.map(function(k){var x=sets[k];
+        return '<div class="pk"><b>'+esc(x.n)+'</b>'+x.l.map(function(t){return '<p>'+(t[0]?'<span class="rk">'+t[0]+'</span> ':'')+esc(t[1])+'</p>'}).join("")+'<div class="on">'+x.s.map(function(s){return '<span class="b plain" style="color:'+App.SKILL_COL[s]+'">'+esc(s)+'</span>'}).join("")+'</div></div>';
       }).join("")+'</div>';
       if(!list.length)h+='<p class="empty">No perk matches that search.</p>';
       root.innerHTML=h;

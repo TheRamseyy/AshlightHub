@@ -8,6 +8,8 @@ App.DISCORD="https://discord.gg/Ya8xM2NaGf";
 App.fmt=function(n){return n.toLocaleString("en-GB")};
 // Display name for any id; set up properly once names.json has loaded
 App.nm=function(id){return (App.data&&App.data.N[id])||NWCalc.pretty(id)};
+// a range with the unit once when both ends share it: "8.4–12 min", "60 s–1.5 min"
+App.durRange=function(a,b){return App.dur(a,(a<90)===(b<90))+"–"+App.dur(b)};
 App.dur=function(s,noUnit){if(s<90)return Math.round(s)+(noUnit?"":" s");var m=s/60;return (m<10?Math.round(m*10)/10:Math.round(m))+(noUnit?"":" min")};
 App.itemLink=function(id,label){return '<a href="#/item/'+encodeURIComponent(id)+'">'+App.esc(label||App.nm(id))+'</a>'};
 // One line per gathering node, e.g. "Iron Vein, Mining, respawns in 8.4–12 min, takes 15 s to gather"
@@ -72,5 +74,23 @@ App.sourceDetail=function(s){
   if(s.tags)h+='<p class="muted">Loot tags: '+s.tags.map(function(t){return '<span class="b plain">'+esc(NWCalc.pretty(t))+'</span>'}).join(" ")+'</p>';
   return h;
 };
-App.nodeLine=function(v){return '<b>'+App.esc(v[0])+'</b>, '+App.esc(v[1])+(v[2]?' level '+v[2]:'')+', respawns in '+App.dur(v[3],1)+'–'+App.dur(v[4])+', takes '+App.dur(v[5])+' to gather'};
+// Node names as players say them: "Ore Vein Starmetal Small" -> "Starmetal Vein"
+App.plainNode=function(n){return n.replace(/^FL /,"").replace(/\s+(Tiny|Small|Medium|Large|Huge|Skillgate)\b/,"").replace(/^Ore Vein (.+)$/,"$1 Vein")};
+// Cheapest route for a craft list, from your prices, "any X" picks and buy or craft choices
+App.bestRoute=function(list){var S=App.state;return NWCalc.bestRoute(list,{byOut:App.data.byOut,cats:App.data.C,prices:S.prices,buy:S.buy,pick:S.pick,craft:S.craft})};
+// Tabs inside a page. Call App.tabs(key,[[id,label]]) first, then put App.pane(key,id) in the opening tag of each section.
+// The open tab is remembered until the site is reloaded, so switching skill keeps you on the same tab.
+var tabNow={};
+App.tabs=function(key,list){
+  if(!list.some(function(t){return t[0]===tabNow[key]}))tabNow[key]=list[0][0];
+  return '<nav class="tabs" aria-label="Sections">'+list.map(function(t){return '<button type="button" data-view="'+key+":"+t[0]+'"'+(tabNow[key]===t[0]?' aria-current="true"':'')+'>'+App.esc(t[1])+'</button>'}).join("")+'</nav>';
+};
+App.pane=function(key,id){return ' data-pane="'+key+":"+id+'"'+(tabNow[key]===id?'':' hidden')};
+document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("[data-view]");if(!b)return;
+  var v=b.dataset.view.split(":");tabNow[v[0]]=v[1];
+  document.querySelectorAll('[data-view^="'+v[0]+':"]').forEach(function(x){if(x.dataset.view===b.dataset.view)x.setAttribute("aria-current","true");else x.removeAttribute("aria-current")});
+  document.querySelectorAll('[data-pane^="'+v[0]+':"]').forEach(function(x){x.hidden=x.dataset.pane!==b.dataset.view});
+});
+App.nodeLine=function(v){return '<b>'+App.esc(App.plainNode(v[0]))+'</b>, '+App.esc(v[1])+(v[2]?' level '+v[2]:'')+', respawns in '+App.durRange(v[3],v[4])+', takes '+App.dur(v[5])+' to gather'};
 })();

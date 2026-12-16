@@ -11,29 +11,30 @@ App.page("item",{title:"Item",needsData:true,render:function(root,id){
   else h+='<span class="b raw">material</span>';
   h+='<span class="b plain">id '+esc(id)+'</span></div>';
 
-  h+='<div class="item-grid"><div>';
+  h+='<div class="cols2">';
   if(r){
-    h+='<section class="card glass"><h2>Add to craft list</h2><div class="row"><input id="iq" class="q" type="number" min="1" value="1" inputmode="numeric" aria-label="Quantity"><button id="iadd" class="primary" type="button">Add and open calculator</button></div></section>';
-    h+='<section class="card"><h2>Recipe'+(r.o[1]>1?' (makes '+r.o[1]+')':'')+'</h2>'+r.g.map(function(g){
+    h+='<section class="card glass"><h2>Recipe'+(r.o[1]>1?' (makes '+r.o[1]+')':'')+'</h2>'+r.g.map(function(g){
       var label=g[0]==="g"?App.anyPicker(g[1]):g[0]==="$"?esc(nm(g[1]))+' <span class="b plain">currency</span>':App.itemLink(g[1]);
       return '<div class="ing"><span class="c">'+fmt(g[2])+'×</span><span class="n">'+label+'</span></div>';
-    }).join("")+(rs.length>1?'<p class="note">'+(rs.length-1)+' other recipe(s) also make this. The calculator uses the standard one shown here.</p>':'')+'</section>';
+    }).join("")+(rs.length>1?'<p class="note">'+(rs.length-1)+' other recipe(s) also make this. The calculator uses the standard one shown here.</p>':'')+
+      '<div class="row addrow"><input id="iq" class="q" type="number" min="1" value="1" inputmode="numeric" aria-label="Quantity"><button id="iadd" class="primary" type="button">Add to craft list</button></div></section>';
   }
-  var used=App.usedBy(id);
-  if(used.length){
-    used.sort(function(a,b){return nm(a).localeCompare(nm(b))});
-    h+='<section class="card"><h2>Used to craft ('+used.length+')</h2><div class="links">'+used.slice(0,60).map(function(x){return App.itemLink(x)}).join("")+'</div>'+(used.length>60?'<p class="muted">+'+(used.length-60)+' more</p>':'')+'</section>';
-  }
-  h+='</div><div>';
   var gl=App.nodesFor(id);
   h+='<section class="card" aria-labelledby="h-where"><h2 id="h-where">Where to get it'+(gl.length?' <a class="act" href="#/gather/map/'+encodeURIComponent(id)+'">Show on the map</a>':'')+'</h2>'+
     (r?'<p>Craft it'+(r.t?' with '+esc(r.t)+' '+(r.l||0):'')+(r.s&&r.s[0]?' at a '+esc(NWCalc.stationLabel(r.s[0])):'')+'.</p>':'')+
     (gl.length?'<h3 class="slot-h">Gathering nodes that can drop it</h3><div class="nodes">'+gl.map(function(x){return '<div>'+App.nodeLine(x.v)+'</div>'}).join("")+'</div>':'')+
     '<div id="isrc"><p class="loading">Looking up other sources…</p></div></section>';
-  h+='</div></div>';
+  var used=App.usedBy(id);
+  if(used.length){
+    used.sort(function(a,b){return nm(a).localeCompare(nm(b))});
+    h+='<section class="card"><h2>Used to craft ('+used.length+')</h2><div class="links">'+used.slice(0,60).map(function(x){return App.itemLink(x)}).join("")+'</div>'+(used.length>60?'<p class="muted">+'+(used.length-60)+' more</p>':'')+'</section>';
+  }
+  h+='</div>';
   if(r)h+='<section class="card" aria-labelledby="h-iflow"><h2 id="h-iflow">Crafting plan</h2><div id="iflow"></div></section>';
+  // the same route the calculator would take for one of these
+  function plan(){var l=[{id:id,qty:r.o[1]}],b=App.bestRoute(l);delete b.buy[id];return NWCalc.expand(l,{byOut:D.byOut,cats:D.C,buy:b.buy,pick:b.pick})}
   root.innerHTML=h;
-  if(r)App.Flow(root.querySelector("#iflow")).set(NWCalc.expand([{id:id,qty:r.o[1]}],{byOut:D.byOut,cats:D.C,buy:App.state.buy,pick:App.state.pick}));
+  if(r)App.Flow(root.querySelector("#iflow")).set(plan());
   App.loadJSON("sources.json").then(function(S){
     var box=root.querySelector("#isrc");if(!box)return;
     var html=App.sourceDetail(S[id]);

@@ -11,7 +11,7 @@ function find(G,id){var s=skillOf(G,id);return s?G.skills[s].tools.filter(functi
 
 // Compare up to three tools: slots, quick presets, bar rows with the winner marked, and a perk-by-perk grid
 function compareHtml(G){
-  var h='<section class="card cmpbox" aria-labelledby="h-cmp" style="margin-top:28px"><h2 id="h-cmp">Compare tools</h2>';
+  var h='<section class="card cmpbox"'+App.pane("tools","cmp")+' aria-labelledby="h-cmp"><h2 id="h-cmp">Compare tools</h2>';
   h+='<div class="presets"><span class="muted">Quick picks:</span>'+TYPES.map(function(T){var c=App.SKILL_COL[T[0]];return '<span class="pgroup" style="--a:'+c+'"><b>'+esc(T[1])+'</b><button type="button" class="sm" data-preset="ladder" data-skill="'+T[0]+'">Crafted T3–T5</button><button type="button" class="sm" data-preset="top" data-skill="'+T[0]+'">Top 3</button></span>'}).join("")+'</div>';
   var ts=picked.map(function(id){return id?find(G,id):null});
   h+='<div class="slots">'+ts.map(function(t,i){
@@ -75,8 +75,8 @@ App.page("gear/tools",{title:"Gathering tools",needsData:true,render:function(ro
   root.innerHTML='<h1>Gathering tools</h1><p class="loading">Loading…</p>';
   App.loadJSON("gear.json").then(function(G){
     function draw(){
-      var h='<h1>Gathering tools</h1><p class="sub">Pickaxes, logging axes, sickles, skinning knives and fishing poles. Tools do not scale with your attributes: how fast they gather comes from the tool itself, and their perks get stronger with gear score.</p>'+App.gearNav("gear/tools");
-      h+='<div class="tgrid">'+TYPES.map(function(T){
+      var h='<h1>Gathering tools</h1><p class="sub">Pickaxes, logging axes, sickles, skinning knives and fishing poles. Tools do not scale with your attributes: how fast they gather comes from the tool itself, and their perks get stronger with gear score.</p>'+App.gearNav("gear/tools")+App.tabs("tools",[["all","Crafted tools by type"],["cmp","Compare tools"]]);
+      h+='<div class="tgrid"'+App.pane("tools","all")+'>'+TYPES.map(function(T){
         var skill=T[0],tools=G.skills[skill].tools,fish=skill==="Fishing",col=App.SKILL_COL[skill];
         var ladder=[1,2,3,4,5].map(function(t){return plain(tools,t)}).filter(Boolean),max=Math.max.apply(null,tools.map(function(t){return t.sp}))||1;
         var best=tools.slice().sort(function(a,b){return b.sp-a.sp||b.pk.length-a.pk.length||b.gs-a.gs})[0];
@@ -97,7 +97,7 @@ App.page("gear/tools",{title:"Gathering tools",needsData:true,render:function(ro
       var p=e.target.closest("[data-preset]");if(!p)return;
       var tools=G.skills[p.dataset.skill].tools;
       picked=(p.dataset.preset==="ladder"?[3,4,5].map(function(t){var q=plain(tools,t);return q?q.id:""}):top3(tools).map(function(t){return t.id}));
-      save();draw();var h2=root.querySelector("#h-cmp");if(h2)h2.scrollIntoView({block:"start"});
+      save();draw();
     });
   }).catch(function(e){root.innerHTML='<h1>Gathering tools</h1><p class="err">Data did not load ('+esc(e.message)+'). Reload the page.</p>'});
 }});

@@ -22,7 +22,7 @@ function mark(id){var k=ICON[id]?id:/^fish/.test(id)?"fish":/^st_/.test(id)?"st"
 function ver(){return "?v="+(document.documentElement.dataset.v||"")}
 function json(f){return fetch("data/map/"+f+".json"+ver()).then(function(r){if(!r.ok)throw new Error(f);return r.json()})}
 // "Ore Vein Orichalcum Large" -> "Orichalcum Vein", so every size of a node is one entry
-function plain(n){return n.replace(/^FL /,"").replace(/\s+(Tiny|Small|Medium|Large|Huge|Skillgate)\b/,"").replace(/^Ore Vein (.+)$/,"$1 Vein")}
+var plain=App.plainNode;
 
 App.page("gather/map",{title:"Map",needsData:true,render:function(root,param){
   var G=App.data.G,layers=[],by={},W=0,H=0,z=0,cx=0,cy=0,raf=0,hi=null;

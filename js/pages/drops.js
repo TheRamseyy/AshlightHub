@@ -40,8 +40,12 @@ App.page("gather/drops",{title:"Where gear drops",needsData:true,render:function
       var s=q.trim().toLowerCase();
       var list=ids.filter(function(id){var x=D[id];return (tab==="All"||x.s.indexOf(tab)>=0)&&(!s||x.n.toLowerCase().indexOf(s)>=0)});
       root.querySelector("#dn").textContent=list.length+" item"+(list.length===1?"":"s")+" that can drop.";
-      root.querySelector("#dl").innerHTML=list.map(function(id){
-        var x=D[id];
+      // a clothing set drops from the same places piece by piece, so it shows as one card
+      var sets={},order=[];
+      list.forEach(function(id){var x=D[id],k=[x.s.join(),x.tr,x.gs,JSON.stringify(x.r)].join("|");if(!sets[k]){sets[k]=[];order.push(k)}sets[k].push(id)});
+      root.querySelector("#dl").innerHTML=order.map(function(k){
+        var ids=sets[k],id=ids[0],x=D[id];
+        if(ids.length>1)return '<article class="card glass dcard'+(ids.indexOf(focus)>=0?' lit':'')+'" style="--a:'+(App.SKILL_COL[x.s[0]]||"var(--accent)")+'"><header><b>'+ids.length+' pieces from the same places</b><span class="muted">'+x.s.map(function(k){return k==="Bag"?"Bags":esc(k)}).join(", ")+', T'+x.tr+', GS '+x.gs+'</span></header><ul class="dset">'+ids.map(function(i){return '<li id="d-'+esc(i)+'"><b>'+link(i,D[i].n)+'</b>'+(D[i].slot&&D[i].slot!=="Bag"?' <span class="muted">'+esc(D[i].slot.toLowerCase())+'</span>':'')+'</li>'}).join("")+'</ul>'+x.r.map(route).join("")+'</article>';
         return '<article class="card glass dcard'+(id===focus?' lit':'')+'" id="d-'+esc(id)+'" style="--a:'+(App.SKILL_COL[x.s[0]]||"var(--accent)")+'"><header><b>'+link(id,x.n)+'</b><span class="muted">'+x.s.map(function(k){return k==="Bag"?"Bag":esc(k)}).join(", ")+(x.slot&&x.slot!=="Bag"?' '+esc(x.slot.toLowerCase()):'')+', T'+x.tr+', GS '+x.gs+'</span></header>'+x.r.map(route).join("")+'</article>';
       }).join("")||'<p class="muted">Nothing matches.</p>';
     }

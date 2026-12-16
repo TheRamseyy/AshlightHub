@@ -41,25 +41,25 @@ function html(skill,st,G){
   var h='<h1>Level '+esc(skill)+'</h1><p class="sub">What to craft at each stage to level '+esc(low)+', how many times, and everything it takes. Recipe XP and level XP come from the game files.</p>';
   h+='<nav class="seg" aria-label="Crafting skill">'+SKILLS.map(function(s){return '<a style="--c:'+App.SKILL_COL[s]+'" href="#/craft/levelling/'+s.toLowerCase()+'"'+(s===skill?' aria-current="page"':'')+'>'+esc(s)+'</a>'}).join("")+'</nav>';
 
-  h+='<div class="runs"><div class="col1">';
-  h+='<section class="card glass" aria-labelledby="h-set"><h2 id="h-set">Your plan</h2><div class="lvls">'+
+  h+='<div class="lvtop">';
+  h+='<section class="card glass" aria-labelledby="h-set"><h2 id="h-set">Your plan</h2><div class="lvset"><div class="lvls">'+
     '<label><span>Current level</span><input type="number" min="0" max="250" inputmode="numeric" data-f="from" value="'+st.from+'"></label>'+
     '<label><span>Target level</span><input type="number" min="0" max="250" inputmode="numeric" data-f="to" value="'+st.to+'"></label></div>'+
-    '<fieldset class="pick" style="margin-top:12px"><legend>XP bonus</legend><div class="chips" role="radiogroup" aria-label="XP bonus">'+
+    '<fieldset class="pick"><legend>XP bonus</legend><div class="chips" role="radiogroup" aria-label="XP bonus">'+
     [["none","None"],["custom","Custom"]].map(function(o){return '<label><input type="radio" name="bonus" data-f="bonus" value="'+o[0]+'"'+((st.bonus==="custom"?"custom":"none")===o[0]?" checked":"")+'><span>'+o[1]+'</span></label>'}).join("")+'</div>'+
     (st.bonus==="custom"?'<label class="muted" style="display:block;margin-top:8px">Extra XP %<input type="number" min="0" max="500" data-f="pct" value="'+esc(st.pct||0)+'" style="margin-left:8px;width:90px"></label>':'')+
     '<p class="muted" style="margin:8px 0 0">'+(st.bonus==="custom"?'Your own extra XP, for example from an event.':'No bonus: base XP from the game files.')+'</p></fieldset>'+
-    '<fieldset class="pick" style="margin-top:12px"><legend>Route</legend><div class="chips" role="radiogroup" aria-label="Route">'+
+    '<fieldset class="pick"><legend>Route</legend><div class="chips" role="radiogroup" aria-label="Route">'+
     '<label><input type="radio" name="mode" data-f="mode" value="fast"'+(st.mode==="fast"?" checked":"")+'><span>Fastest</span></label>'+
     '<label><input type="radio" name="mode" data-f="mode" value="cheap"'+(st.mode==="cheap"?" checked":"")+'><span>Cheapest</span></label></div>'+
-    '<p class="muted" style="margin:8px 0 0">'+(st.mode==="fast"?'Fastest: the most XP per craft, so the fewest crafts.':'Cheapest: the lowest cost per XP using your prices from the calculator, or the fewest raw materials per XP where items have no price. Only recipes worth at least a quarter of the best XP count, so it never becomes a huge grind.')+'</p></fieldset></section>';
+    '<p class="muted" style="margin:8px 0 0">'+(st.mode==="fast"?'Fastest: the most XP per craft, so the fewest crafts.':'Cheapest: the lowest cost per XP using your prices from the calculator, or the fewest raw materials per XP where items have no price. Only recipes worth at least a quarter of the best XP count, so it never becomes a huge grind.')+'</p></fieldset></div></section>';
   var t=r.total;
-  h+='<section class="card glass sum" aria-label="Summary"><b class="big">'+fmt(t.crafts)+'</b><span>crafts from level '+st.from+' to '+st.to+'</span>'+
-    '<span class="muted" style="flex-basis:100%">'+fmt(Math.round(t.xp))+' XP, '+fmt(t.units)+' raw materials, '+fmt(t.fee)+' coin in crafting fees before town tax'+(t.priced&&t.cost?', about '+fmt(Math.round(t.cost))+' coin of materials at your prices':'')+'.</span></section>';
-  h+='</div><div>';
+  function stat(n,l){return '<div class="nst"><b>'+n+'</b><span>'+l+'</span></div>'}
+  h+='<section class="card glass" aria-label="Summary"><h2>Level '+st.from+' to '+st.to+'</h2><div class="sts">'+stat(fmt(t.crafts),'crafts')+stat(fmt(Math.round(t.xp)),'XP')+stat(fmt(t.units),'raw materials')+stat(fmt(t.fee),'coin in fees, before town tax')+(t.priced&&t.cost?stat(fmt(Math.round(t.cost)),'coin of materials at your prices'):'')+'</div></section></div>';
+  h+=App.tabs("lvl",[["route","What to craft"],["shop","Shopping list"],["bst","Boosts"],["wear","Clothing"]]);
 
   // The route
-  h+='<section class="card" aria-labelledby="h-route"><h2 id="h-route">What to craft</h2><ol class="trail">';
+  h+='<section class="card"'+App.pane("lvl","route")+' aria-labelledby="h-route"><h2 id="h-route">What to craft</h2><ol class="trail wide">';
   r.steps.forEach(function(s,i){
     h+='<li class="stop"><span class="no">'+(i+1)+'</span><div>';
     if(!s.r){h+='<div class="st-h"><b>Level '+s.from+' to '+s.to+'</b></div><p class="muted">No standard recipe in the files for this stage uses materials you can gather or buy. Craft anything you have unlocked; '+fmt(Math.round(s.xp))+' XP needed.</p></div></li>';return}
@@ -73,21 +73,21 @@ function html(skill,st,G){
 
   // Shopping list
   var ids=Object.keys(t.raw).sort(function(a,b){return t.raw[b]-t.raw[a]});
-  if(ids.length){
+  if(!ids.length)h+='<section class="card"'+App.pane("lvl","shop")+'><p class="empty">Nothing to gather or buy for these levels.</p></section>';
+  else{
     var copy=ids.map(function(id){return t.raw[id]+" x "+nm(id)}).join("\n");
-    h+='<section class="card" aria-labelledby="h-shop"><h2 id="h-shop">Everything you need <span class="act"><button class="sm" type="button" data-copy="'+esc(copy)+'">Copy shopping list</button></span></h2>'+
-      ids.map(function(id){var p=S.prices[id];return '<div class="item"><span class="n">'+App.itemLink(id)+(App.nodesFor(id).length?' <span class="b raw">gather</span>':' <span class="b buy">buy</span>')+'</span><span class="c">'+fmt(t.raw[id])+'</span>'+(p!=null&&p!==""?'<span class="muted">'+fmt(Math.round(p*t.raw[id]))+' coin</span>':'')+'</div>'}).join("")+'</section>';
+    h+='<section class="card"'+App.pane("lvl","shop")+' aria-labelledby="h-shop"><h2 id="h-shop">Everything you need <span class="act"><button class="sm" type="button" data-copy="'+esc(copy)+'">Copy shopping list</button></span></h2><div class="shopcols">'+
+      ids.map(function(id){var p=S.prices[id];return '<div class="item"><span class="n">'+App.itemLink(id)+(App.nodesFor(id).length?' <span class="b raw">gather</span>':' <span class="b buy">buy</span>')+'</span><span class="c">'+fmt(t.raw[id])+'</span>'+(p!=null&&p!==""?'<span class="muted">'+fmt(Math.round(p*t.raw[id]))+' coin</span>':'')+'</div>'}).join("")+'</div></section>';
   }
 
   // Crafting clothing
   var wear=G.crafting[skill].wear;
-  h+='<section class="card" aria-labelledby="h-bst"><h2 id="h-bst">Boosts for '+esc(low)+'</h2><p class="muted" style="margin:-6px 0 12px">Food, housing trophies, territory buffs and more, from the game files. Crafting skills have no XP boosts in the files; these raise the gear score you craft, or your chances of extra items.</p>'+App.boostTable(G.boosts,skill)+'</section>';
-  h+='<section class="card" aria-labelledby="h-cw"><h2 id="h-cw">Clothing that helps '+esc(low)+'</h2>';
+  h+='<section class="card"'+App.pane("lvl","bst")+' aria-labelledby="h-bst"><h2 id="h-bst">Boosts for '+esc(low)+'</h2><p class="muted" style="margin:-6px 0 12px">Food, housing trophies, territory buffs and more, from the game files. Crafting skills have no XP boosts in the files; these raise the gear score you craft, or your chances of extra items.</p>'+App.boostTable(G.boosts,skill)+'</section>';
+  h+='<section class="card"'+App.pane("lvl","wear")+' aria-labelledby="h-cw"><h2 id="h-cw">Clothing that helps '+esc(low)+'</h2>';
   if(!wear.length)h+='<p class="muted">No clothing in the game files has a '+esc(low)+' perk.</p>';
   else h+='<div class="gt nospd" role="table"><div class="gt-h" role="row"><span role="columnheader">Item</span><span role="columnheader">Slot</span><span role="columnheader">Tier</span><span role="columnheader">Gear score</span><span role="columnheader">Perk</span><span role="columnheader">How to get it</span></div>'+
     wear.map(function(w){var rc=D.byOut[w.id]&&D.byOut[w.id][0];return '<div class="gt-r"><div class="gt-row" role="row"><span class="gt-n" role="cell">'+((D.byOut[w.id]||D.N[w.id])?App.itemLink(w.id,w.n):esc(w.n))+'</span><span role="cell" data-l="Slot">'+esc(w.slot)+'</span><span role="cell" data-l="Tier">T'+w.tr+'</span><span role="cell" data-l="Gear score">'+w.gs+'</span><span class="gt-p" role="cell">'+w.pk.map(function(p){return esc(p[2])}).join("<br>")+'</span><span role="cell"><span class="b plain">'+esc(w.src)+'</span>'+(w.src==="Crafted"&&rc&&rc.t?' <span class="muted">'+esc(rc.t)+' '+(rc.l||0)+'</span>':'')+'</span></div></div>'}).join("")+'</div>';
   h+='<p class="note">Perk values from the game files. Each piece of a refining set adds about 2% yield (from the game files). "Crafted Item Quality" adds that many points to both the lowest and the highest gear score your crafts can roll (from the game files).</p></section>';
-  h+='</div></div>';
   return h;
 }
 })();
