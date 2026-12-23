@@ -24,13 +24,14 @@ Keep commas between entries and quotes around text, or the page will not load. h
 
 ## Publish
 
-See `docs/deploying.md`. In short: change the `?v=` tag in `index.html`, then `git add -A`, `git commit -m "..."`, `git push`.
+See `docs/deploying.md`. In short: change the `?v=` tag in `index.html` (always, even for a small news edit: browsers keep the old copy until the tag changes), then `git add -A`, `git commit -m "..."`, `git push`.
 
 ## What is here
 
 - `index.html`: the page.
 - `css/site.css`: the look.
 - `js/main.js`: reads `data/ashlight.json` and fills the page.
+- `sw.js`: keeps a copy of the page's files in each visitor's browser, so repeat visits open at once and work offline.
 - `img/background.webp`: the painted background (made by `tools/background/`).
 
 The old New World crafting site (Aeternum Crafting) was removed after Project Azoth ended. It is still in the git history.

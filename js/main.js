@@ -10,9 +10,10 @@ function day(d){var t=new Date(d+"T12:00:00Z");return isNaN(t)?esc(d):t.toLocale
 function unsure(tip){return tip?' <span class="unsure" tabindex="0" title="'+esc(tip)+'" aria-label="Not confirmed: '+esc(tip)+'">not confirmed</span>':""}
 function $(id){return document.getElementById(id)}
 var YT=/^[\w-]{11}$/,LIST=/^[\w-]{10,64}$/,player=null;
-function thumb(id){return "https://i.ytimg.com/vi/"+id+"/hqdefault.jpg"}
+// hq for the big cover, the smaller 16:9 picture for the list
+function thumb(id,small){return "https://i.ytimg.com/vi/"+id+(small?"/mqdefault.jpg":"/hqdefault.jpg")}
 // the cover shown until play is pressed, so nothing loads from YouTube before that
-function cover(v,label){return '<button type="button" class="vcover" data-play="'+esc(v.id)+'" aria-label="Play '+esc(label||v.t)+'"><img src="'+thumb(v.id)+'" alt="" loading="lazy"><span class="vplay" aria-hidden="true"></span><span class="vt">'+esc(v.t)+'</span></button>'}
+function cover(v,label){return '<button type="button" class="vcover" data-play="'+esc(v.id)+'" aria-label="Play '+esc(label||v.t)+'"><img src="'+thumb(v.id)+'" alt="" width="480" height="360"><span class="vplay" aria-hidden="true"></span><span class="vt">'+esc(v.t)+'</span></button>'}
 function play(id,list){
   if(!player)return;
   var src=list?"https://www.youtube-nocookie.com/embed/videoseries?list="+list+"&autoplay=1":"https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0";
@@ -43,7 +44,7 @@ function draw(D){
   var V=(D.videos||[]).filter(function(v){return YT.test(v.id)}),C=D.channel||{};
   player=$("player");
   player.innerHTML=V.length?cover(V[0]):'<p class="muted">No videos yet.</p>';
-  $("vlist").innerHTML=V.map(function(v){return '<li><button type="button" class="vrow" data-play="'+esc(v.id)+'"><img src="'+thumb(v.id)+'" alt="" loading="lazy"><span><b>'+esc(v.t)+'</b><small>'+day(v.d)+'</small></span></button></li>'}).join("")+
+  $("vlist").innerHTML=V.map(function(v){return '<li><button type="button" class="vrow" data-play="'+esc(v.id)+'"><img src="'+thumb(v.id,1)+'" alt="" width="320" height="180" loading="lazy"><span><b>'+esc(v.t)+'</b><small>'+day(v.d)+'</small></span></button></li>'}).join("")+
     (LIST.test(C.uploads||"")?'<li><button type="button" class="vrow all" data-list="'+esc(C.uploads)+'"><span class="vall" aria-hidden="true">▶</span><span><b>All their videos</b><small>Newest first, including any posted after this page was updated</small></span></button></li>':"")+
     (C.url?'<li class="vch"><a href="'+safe(C.url)+'" target="_blank" rel="noopener">'+esc(C.name||"YouTube channel")+' ↗</a></li>':"");
   $("newsl").innerHTML=posts(D.news);
@@ -51,6 +52,9 @@ function draw(D){
   $("sources").innerHTML=Object.keys(S).map(function(k){return '<li><a href="'+safe(S[k][1])+'" target="_blank" rel="noopener">'+esc(S[k][0])+'</a></li>'}).join("");
   $("updated").textContent="Last checked "+day(D.updated)+".";
 }
-fetch("data/ashlight.json?v="+(document.documentElement.dataset.v||"")).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(draw)
+var VER=document.documentElement.dataset.v||"";
+// keeps a copy of the page's files so the next visit opens at once (see sw.js)
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v="+VER).catch(function(){});
+fetch("data/ashlight.json?v="+VER).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(draw)
   .catch(function(){$("lead").innerHTML='<span class="err">The page did not load. Reload it to try again.</span>'});
 })();

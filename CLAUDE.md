@@ -12,6 +12,7 @@ One page that answers: what is Project Ashlight, what has happened, what comes n
 - index.html: the page shell and all section headings. Content-Security-Policy meta allows only this site (script, style, images, connect). The script tag needs defer.
 - css/site.css: the whole look. Colours: dark teal-charcoal, parchment text, ember gold accent (--ember); headings in --title (Palatino). No purple. Still background img/background.webp (painted by tools/background/render.py from scene.html), no animation, no backdrop-filter.
 - js/main.js: fetches data/ashlight.json and fills the page; escapes all text; links must start with https://; clears the old site's localStorage keys (nwcalc.v2, nwapp.session, nwapp.lastRoute).
+- sw.js: service worker, registered by main.js as sw.js?v=<tag>. Saves the page's files; ?v= files cache-first, the page network-first (offline fallback), background stale-while-revalidate; drops other ?v= copies on activate. Same-origin only. Data edits only reach visitors after a ?v= bump.
 - data/ashlight.json: all content. about (lead, status, facts, src), links, roadmap [{s done|now|next, d, t, x, src, unsure}], news and devlog [{d YYYY-MM-DD, t, x, src, unsure}], sources {key: [label, url]}, updated.
 - docs/deploying.md, docs/security.md, README.md (written for a non-coder: how to add news and publish).
 
