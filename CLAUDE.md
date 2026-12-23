@@ -1,6 +1,6 @@
 # Project: Ashlight Watch (unofficial fan page for Project Ashlight)
 
-Owner: Ramsey (non-coder, Windows PC). Static website hosted on GitHub Pages. No build step, no framework: plain HTML, CSS and JavaScript. Explain changes in plain language and keep steps short.
+Owner: Ramsey (non-coder, Windows PC). Static website hosted on GitHub Pages at https://theramseyy.github.io/AshlightHub/ (repo TheRamseyy/AshlightHub, renamed from LifeSkilling on 23 December 2026; the old address no longer works). No build step, no framework: plain HTML, CSS and JavaScript. Explain changes in plain language and keep steps short.
 
 ## Background
 Until December 2026 this repo was "Aeternum Crafting", a crafting and gathering tool for Project Azoth, a fan server for New World. Project Azoth ended after a legal letter from Amazon Games (announced 21–22 December 2026). Its team renamed the community Project Ashlight and is building a new action MMORPG from scratch. On 23 December 2026 Ramsey asked to replace the whole site with ONE page about Project Ashlight, delete the crafting tools and all data extracted from New World's game files, and remove Discord sign-in, saves, the admin panel and suggestions. The old site is in git history (last commit before the change: 8ce1f6c); do not bring back New World game data or tools.

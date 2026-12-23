@@ -1,7 +1,7 @@
 # Publishing changes
 
 The live site is GitHub Pages, published from the `main` branch, top folder:
-https://theramseyy.github.io/LifeSkilling/
+https://theramseyy.github.io/AshlightHub/
 
 ## Try it on your PC first
 

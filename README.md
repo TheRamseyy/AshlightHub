@@ -3,7 +3,7 @@
 An unofficial fan page that follows **Project Ashlight**, the new action MMORPG from the team that ran
 Project Azoth. One page: what the game is, a roadmap, announcements, a devlog and sources.
 
-Live: https://theramseyy.github.io/LifeSkilling/
+Live: https://theramseyy.github.io/AshlightHub/
 
 ## Add news or change the roadmap
 
