@@ -1,0 +1,42 @@
+{
+  "updated": "2026-12-23",
+  "about": {
+    "lead": "A new action MMORPG from the team that ran Project Azoth. It is being built from scratch as its own game, not as a copy of New World.",
+    "status": "Early prototype. No release date.",
+    "facts": [
+      ["Made by", "The team behind Project Azoth, led by Kyza"],
+      ["Kind of game", "Action MMORPG, built from scratch"],
+      ["Setting", "An age of sail, with ley lines of power running across the sea and pyramids where they meet"],
+      ["World size", "Aimed at 2,000 players in one world, with up to 200 on screen at once"],
+      ["First look", "Prototype “The First Ember”, shown 23 December 2026"],
+      ["Platforms", "Not announced"],
+      ["Release date", "Not announced"]
+    ],
+    "src": "altermmo-ashlight"
+  },
+  "links": [
+    ["Project Ashlight Discord", "https://discord.gg/projectazoth"]
+  ],
+  "roadmap": [
+    {"s": "done", "d": "October 2026", "t": "Project Azoth Playtest 1", "x": "The first public test of the New World fan server.", "src": "massively-azoth"},
+    {"s": "done", "d": "4 December 2026", "t": "Project Azoth Playtest 2", "x": "Six worlds; the Discord passes 25,000 members.", "src": "gamerstogether"},
+    {"s": "done", "d": "21–22 December 2026", "t": "Project Azoth ends", "x": "A legal letter from Amazon Games. Testing stops and the team complies.", "src": "altermmo-azoth", "unsure": "Reports give 21 and 22 December for the announcement."},
+    {"s": "done", "d": "23 December 2026", "t": "Renamed Project Ashlight", "x": "The Discord server and YouTube channel take the new name.", "src": "altermmo-ashlight"},
+    {"s": "done", "d": "23 December 2026", "t": "First prototype: The First Ember", "x": "A very early look at the new game, with its own music track.", "src": "altermmo-ashlight"},
+    {"s": "now", "d": "Now", "t": "In production", "x": "World, characters, menus and numbers may all still change.", "src": "altermmo-ashlight"},
+    {"s": "next", "d": "Not announced", "t": "Tests and launch", "x": "No test or launch dates yet. They will be added here when the team shares them."}
+  ],
+  "news": [
+    {"d": "2026-12-23", "t": "Project Ashlight revealed", "x": "The Azoth team showed the first prototype of its own MMORPG. It is unrelated to any existing game or company, and the community moves to the new project.", "src": "altermmo-ashlight"},
+    {"d": "2026-12-22", "t": "Project Azoth is over", "x": "After a legal letter from Amazon Games, the team stopped all testing and ended the New World fan server. The Discord stays open under a new name.", "src": "altermmo-azoth", "unsure": "Some reports date this 21 December."}
+  ],
+  "devlog": [
+    {"d": "2026-12-23", "t": "The First Ember", "x": "The first prototype of Project Ashlight. A very early build: the world, characters, menus and numbers are still in progress. The team says one world should hold 2,000 players, with up to 200 visible at once.", "src": "altermmo-ashlight"}
+  ],
+  "sources": {
+    "altermmo-ashlight": ["AlterMMO: Project Azoth team shows the Project Ashlight prototype (Polish)", "https://altermmo.pl/tworcy-project-azoth-pokazali-prototyp-mmorpg-project-ashlight/"],
+    "altermmo-azoth": ["AlterMMO: Project Azoth fan server closes (Polish)", "https://altermmo.pl/fanowski-serwer-new-world-project-azoth-zostaje-zamkniety/"],
+    "gamerstogether": ["Gamers Together: Project Azoth guide, 5 December 2026", "https://gamerstogether.cz/en/new-world-project-azoth-guide/"],
+    "massively-azoth": ["Massively Overpowered: Project Azoth, October 2026", "https://massivelyop.com/2026/10/19/new-world-fans-have-already-begun-work-on-a-rogue-server-called-project-azoth/"]
+  }
+}

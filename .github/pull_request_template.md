@@ -2,15 +2,10 @@
 
 <!-- In plain English: what you changed and why. -->
 
-## Where to look
-
-<!-- Which pages to open to see it. -->
-
 ## Checklist
 
 - [ ] Worked on my own branch (not main)
-- [ ] Added a line to `App.LOG` in `js/pages/changelog.js` (new, improved or fixed) ending with `(by My Name)`
+- [ ] Every new fact has a source in `data/ashlight.json`, and anything not confirmed has `"unsure"`
 - [ ] Changed the `?v=` tag in `index.html`
-- [ ] Checked the changed pages locally (`python -m http.server 8765`), on a phone-sized window too
-- [ ] Ran the tests in `tests/` if I touched `js/lib` or `data`
-- [ ] No secrets, no inline scripts, all text escaped
+- [ ] Checked the page locally (`python -m http.server 8765`), on a phone-sized window too
+- [ ] No secrets, no inline scripts
