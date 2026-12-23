@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-v="20261223a">
+<html lang="en" data-v="20261223b">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Security: only this site's own script runs, and it only reads this site's own files. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<!-- Security: only this site's own script runs, and it only reads this site's own files. Video pictures come from
+     i.ytimg.com; the YouTube player (youtube-nocookie.com) loads only when someone presses play. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0C1719">
@@ -12,8 +13,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M16 3c4 6 7 9 7 15a7 7 0 0 1-14 0c0-6 3-9 7-15z%22 fill=%22%23F2A65A%22/%3E%3C/svg%3E">
 <title>Ashlight Watch: Project Ashlight roadmap and news</title>
 <link rel="preload" as="image" href="img/background.webp" type="image/webp">
-<link rel="stylesheet" href="css/site.css?v=20261223a">
-<script defer src="js/main.js?v=20261223a"></script>
+<link rel="stylesheet" href="css/site.css?v=20261223b">
+<script defer src="js/main.js?v=20261223b"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -22,7 +23,7 @@
     <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c4 6 7 9 7 15a7 7 0 0 1-14 0c0-6 3-9 7-15z" fill="#F2A65A"/><path d="M16 14c2 3 3 4 3 6.5a3 3 0 0 1-6 0c0-2.5 1-3.5 3-6.5z" fill="#FFE3B0"/></svg>
     <span><b>Ashlight Watch</b><small>unofficial fan page</small></span>
   </a>
-  <nav class="jump" aria-label="On this page"><a href="#roadmap">Roadmap</a><a href="#news">Announcements</a><a href="#devlog">Devlog</a><a href="#sources-h">Sources</a></nav>
+  <nav class="jump" aria-label="On this page"><a href="#videos">Videos</a><a href="#roadmap">Roadmap</a><a href="#news">Announcements</a><a href="#devlog">Devlog</a><a href="#sources-h">Sources</a></nav>
 </div></header>
 
 <main class="wrap" id="main" tabindex="-1">
@@ -35,6 +36,12 @@
       <div class="links" id="links"></div>
     </div>
     <dl class="facts card" id="facts"></dl>
+  </section>
+
+  <section class="card" id="videos" aria-labelledby="h-vid">
+    <h2 id="h-vid">Videos</h2>
+    <p class="muted">From the team's YouTube channel. A video loads from YouTube only when you press play.</p>
+    <div class="vids"><div class="player" id="player"></div><div><ul class="vlist" id="vlist"></ul></div></div>
   </section>
 
   <section class="card" id="roadmap" aria-labelledby="h-road">
@@ -57,7 +64,7 @@
 
 <footer class="foot">
   <p>Ashlight Watch is an unofficial fan page. It is not made, endorsed or run by the Project Ashlight team.</p>
-  <p>It stores nothing about you: no sign-in, no cookies, no tracking. GitHub Pages hosts it and may keep its own server logs.</p>
+  <p>It stores nothing about you: no sign-in, no cookies, no tracking. GitHub Pages hosts it and may keep its own server logs. Video pictures come from YouTube, and a video loads from YouTube (with its own privacy rules) only when you press play.</p>
   <p>Project Azoth was a fan server for New World. New World is a trademark of Amazon.com, Inc. or its affiliates, which are not connected with this page.</p>
 </footer>
 <noscript><p class="wrap">This page needs JavaScript turned on to show the roadmap and news.</p></noscript>

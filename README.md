@@ -13,6 +13,9 @@ Everything on the page comes from one file: `data/ashlight.json`. Open it in any
   `{"d": "2027-01-15", "t": "Short title", "x": "One or two plain sentences.", "src": "a-source-key"}`
 - **Devlog**: the same shape, in `devlog`.
 - **Roadmap**: entries in `roadmap` have `s` set to `done`, `now` or `next`, a date or word in `d`, a title in `t` and a line in `x`.
+- **Videos**: new uploads on the team's YouTube channel show up by themselves under "All their videos". To put one in the main list, add it at the top of `videos`:
+  `{"id": "the 11 letters after watch?v= in the link", "t": "Video title", "d": "2027-01-15"}`.
+  Add `"v": "the same id"` to an announcement or devlog entry to give it a Watch button.
 - **Not sure about something?** Add `"unsure": "why"` to an entry and it shows a "not confirmed" badge.
 - **Sources**: add a key to `sources` (`"key": ["Name of the page", "https://..."]`) and use that key as `src`.
 - Change `updated` to today's date.
